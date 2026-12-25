@@ -382,6 +382,11 @@ for nama,dasar,garis in(('bola','f7f1e0','2b1e2a'),('bola-basket','d8773a','6e32
     d=new(11,11); q=ImageDraw.Draw(d); q.ellipse((1,1,9,9),fill=h(dasar)); q.line((5,1,5,9),fill=h(garis)); q.line((1,5,9,5),fill=h(garis))
     if nama=='bola': q.rectangle((1,1,9,9),fill=(0,0,0,0)); q.ellipse((1,1,9,9),fill=h(dasar)); q.rectangle((4,4,6,6),fill=h(garis)); q.point([(5,1),(1,5),(9,5),(3,9),(7,9)],fill=h(garis))
     outline(d).save(KELUARAN/(nama+'.png'))
+for nama in('hidup','mati'):
+    d=new(16,14); q=ImageDraw.Draw(d); t=h('2b1e2a'); q.rectangle((0,5,3,9),fill=t); q.polygon([(3,5),(7,1),(7,13),(3,9)],fill=t)
+    if nama=='hidup': q.arc((5,3,11,11),-60,60,fill=t); q.arc((4,0,15,14),-55,55,fill=t)
+    else: q.line((10,4,15,10),fill=h('a83c30'),width=2); q.line((15,4,10,10),fill=h('a83c30'),width=2)
+    d.save(KELUARAN/f'suara-{nama}.png')
 kanvas(40,64,'000000'); im.paste((0,0,0,0),(0,0,40,64))  # ring basket; titik tanah di (20, 60)
 B(18,20,22,60,'8f95a6','d5dade'); B(4,2,36,26,'fffaf0'); g.rectangle((13,11,27,21),outline=h('d8553f')); R(13,24,27,25,'d8553f')
 for x in(14,18,22,26): L(x,26,16+(x-14)//2,34,'f4efe2')

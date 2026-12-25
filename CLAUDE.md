@@ -31,6 +31,7 @@ godot --headless --path . -- --otomatis=nakal           # sama: radio, basket, T
 - Petak 16 px. Bingkai tokoh 24x36 px: baris bawah, samping, atas; 4 langkah per baris. Arah kiri dibuat dengan mencerminkan gambar samping.
 
 - Setelah mengubah cerita atau permainan kecil, jalankan kedua gaya `--otomatis`. Keduanya harus mencetak `TAMAT` dan keluar dengan kode 0.
+- Suara ada di `assets/suara`; asal tiap berkas dicatat di `SUMBER.md` di sana. Azan, bacaan Al-Qur'an, dan doa tidak boleh dibuat AI. Baca ADR-0004.
 - Judul dan nama memakai Baloo 2, teks memakai Nunito. Jangan pakai huruf piksel: pemilik proyek menilainya kurang jelas.
 - Isi game ada di `skrip/sehari.gd`; dunia di `skrip/utama.gd`; tampilan di `skrip/antarmuka.gd`.
 

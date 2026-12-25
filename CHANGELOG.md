@@ -6,6 +6,7 @@ Versi: [Semantic Versioning](https://semver.org/lang/id/)
 ## [Unreleased]
 
 ### Added
+- Musik untuk pagi dan sore, suara sawah untuk malam dan Subuh, serta tombol mati suara yang diingat game.
 - Versi Android (APK uji) dengan ikon, layar penuh, dan pertanyaan sebelum keluar saat tombol kembali ditekan.
 - Prototipe di Godot dari malam Jumat sampai Jumat malam: film di teras atau cerita horor di radio, antre kamar mandi, Subuh dan push-up, kosakata Arab, sarapan di dapur, mengantar makanan untuk teman yang sakit, bersih-bersih, bola atau basket, ke kota atau TV di teras, sidak, dan malam.
 - Gambar halaman pondok, masjid, kamar mandi, dapur, teras TV, lapangan basket, empat teman, ustadz, serta pakaian santai.

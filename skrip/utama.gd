@@ -62,6 +62,7 @@ func pasang_lokasi(nama: String, waktu: String, di: Vector2) -> void:
 	tujuan = ""
 	lokasi = Lokasi.buat(nama, waktu)
 	add_child(lokasi)
+	Suara.atur_waktu(waktu, nama)
 	pemain = Tokoh.buat(pakaian, di, true)
 	lokasi.add_child(pemain)
 	_atur_kamera()

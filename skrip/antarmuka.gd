@@ -60,6 +60,7 @@ func _ready() -> void:
 	_susun_status()
 	_susun_tombol()
 	_susun_dialog()
+	_susun_tombol_suara()
 	_susun_tirai()
 	get_viewport().size_changed.connect(_hindari_lubang_kamera)
 	_hindari_lubang_kamera()
@@ -159,6 +160,25 @@ func _susun_status() -> void:
 	tugas.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	_pasang(tugas, Control.PRESET_TOP_RIGHT, Rect2(-6, 6, 0, 0))
 	tugas.hide()
+
+
+## Dipasang setelah dialog supaya tetap bisa ditekan saat dialog terbuka.
+func _susun_tombol_suara() -> void:
+	var suara := Button.new()
+	suara.focus_mode = Control.FOCUS_NONE
+	suara.custom_minimum_size = Vector2(28, 28)
+	suara.add_theme_stylebox_override("hover", _kotak(MINT, 5))
+	suara.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	suara.icon = _ikon_suara()
+	suara.tooltip_text = "Suara"
+	suara.pressed.connect(func():
+		Suara.ganti()
+		suara.icon = _ikon_suara())
+	_pasang(suara, Control.PRESET_TOP_LEFT, Rect2(6, 44, 0, 0))
+
+
+func _ikon_suara() -> Texture2D:
+	return load("res://assets/gambar/suara-%s.png" % ("hidup" if Suara.hidup else "mati"))
 
 
 func _perbarui() -> void:

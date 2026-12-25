@@ -12,6 +12,7 @@ config/icon="res://assets/gambar/ikon.png"
 
 [autoload]
 Keadaan="*res://skrip/keadaan.gd"
+Suara="*res://skrip/suara.gd"
 
 [display]
 window/size/viewport_width=480
