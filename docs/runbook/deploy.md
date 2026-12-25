@@ -1,6 +1,17 @@
 # Runbook Rilis
 
-> Dokumen living. Langkah rinci ditulis saat proyek Godot sudah ada.
+> Dokumen living. Langkah rilis Android ditulis saat ekspor Android disiapkan.
+
+## Versi coba di peramban dan Windows
+
+Perlu templat ekspor Godot 4.8 (Editor > Manage Export Templates).
+
+```bash
+mkdir -p bangun/web bangun/windows && touch bangun/.gdignore
+godot --headless --path . --export-release Web bangun/web/index.html
+godot --headless --path . --export-release Windows bangun/windows/santri-simulator.exe
+python3 tools/siapkan_halaman.py   # hanya untuk halaman claude.ai, hasilnya di bangun/halaman
+```
 
 ## Prasyarat Google Play
 

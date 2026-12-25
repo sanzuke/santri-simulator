@@ -2,7 +2,14 @@
 
 Game simulasi kehidupan santri di pondok pesantren modern pada akhir 1990-an. Pixel art 2D, gratis, untuk Android.
 
-**Status:** tahap uji gaya gambar. Belum ada proyek Godot.
+**Status:** prototipe satu hari, dari bangun sebelum Subuh sampai tidur. Belum ada suara.
+
+## Memainkan
+
+Buka folder ini dengan [Godot 4.8](https://godotengine.org/download), lalu tekan F5.
+
+- **Ponsel:** geser jari untuk berjalan, tekan tombol kuning untuk beraksi.
+- **Komputer:** tombol panah atau WASD, lalu Enter atau Spasi.
 
 ## Mencoba uji gaya
 

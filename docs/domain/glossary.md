@@ -1,7 +1,7 @@
 # Glossary Domain — Santri Simulator
 
 > Tujuan: istilah pondok dan nama di kode bisa dipetakan satu sama lain.
-> Kolom "Di kode" masih usulan sampai proyek Godot dibuat.
+> Nama yang belum dipakai prototipe masih usulan.
 
 | Istilah (domain) | Di kode | Arti | Catatan |
 |---|---|---|---|

@@ -4,7 +4,7 @@ Game simulasi kehidupan santri, pixel art 2D tampak atas, Android lebih dulu. Di
 
 ## Stack
 
-- Godot 4.8 dengan GDScript (proyek Godot belum dibuat)
+- Godot 4.8 dengan GDScript (perender Compatibility)
 - Python 3 dan Pillow untuk membuat gambar
 
 ## Perintah
@@ -12,6 +12,10 @@ Game simulasi kehidupan santri, pixel art 2D tampak atas, Android lebih dulu. Di
 ```bash
 python3 tools/buat_gambar.py     # buat ulang assets/gambar
 python3 -m http.server 8000      # lalu buka /uji-gaya/
+godot --path .                   # mainkan
+godot --headless --path . --import                      # sekali setelah klon atau menambah gambar
+godot --headless --path . -- --otomatis=baik            # mainkan satu hari otomatis sampai tamat
+godot --headless --path . -- --otomatis=nakal           # sama, lewat cabang terlambat dan ketahuan
 ```
 
 ## Dokumentasi
@@ -25,6 +29,10 @@ python3 -m http.server 8000      # lalu buka /uji-gaya/
 - Dokumentasi, dialog, dan pesan commit memakai Bahasa Indonesia.
 - Jangan edit PNG di `assets/gambar` langsung. Ubah `tools/buat_gambar.py`, lalu jalankan ulang, karena hasilnya akan tertimpa.
 - Petak 16 px. Bingkai tokoh 24x36 px: baris bawah, samping, atas; 4 langkah per baris. Arah kiri dibuat dengan mencerminkan gambar samping.
+
+- Setelah mengubah cerita atau permainan kecil, jalankan kedua gaya `--otomatis`. Keduanya harus mencetak `TAMAT` dan keluar dengan kode 0.
+- Jangan pakai huruf Pixelify untuk angka: 5 terbaca seperti S. Pakai Nunito.
+- Isi game ada di `skrip/sehari.gd`; dunia di `skrip/utama.gd`; tampilan di `skrip/antarmuka.gd`.
 
 ## Aturan isi
 

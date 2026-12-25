@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Santri Simulator: prototipe satu hari</title>
+<meta name="claude:search" content="Prototipe game pixel art tampak atas tentang satu hari Jumat seorang santri. Pemain berjalan di asrama, antre kamar mandi, belajar kosakata Arab, menyapu kamar, dan menghindari sidak. Dimainkan dengan sentuhan, tetikus, atau papan ketik.">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#1c3a2e;color:#f7f1e0;font:16px/1.5 system-ui,sans-serif;touch-action:none}
+canvas{display:block;outline:0}
+#muat,#putar{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;padding:24px;background:#1c3a2e}
+#muat img{width:128px;height:128px;image-rendering:pixelated;border:3px solid #2b1e2a}
+h1{margin:0;font-size:34px;line-height:1.1}p{margin:0;max-width:34ch}
+progress{width:min(280px,70vw);height:14px;accent-color:#e8c65a}
+button{font:700 16px system-ui,sans-serif;min-height:44px;padding:0 18px;background:#e8c65a;color:#2b1e2a;border:3px solid #2b1e2a}
+#putar{display:none}
+@media (orientation:portrait) and (max-width:600px){#putar:not(.tutup){display:grid}}
+</style>
+$GODOT_HEAD_INCLUDE
+</head>
+<body>
+<canvas id="canvas" tabindex="0">Peramban ini tidak mendukung kanvas.</canvas>
+<div id="muat"><img src="index.icon.png" alt=""><h1>Santri Simulator</h1><progress id="maju" max="1" value="0"></progress><p id="ket" role="status">Memuat permainan</p></div>
+<div id="putar"><h1>Putar ponselmu</h1><p>Game ini dibuat untuk layar mendatar.</p><button id="tetap">Main tegak saja</button></div>
+<script src="$GODOT_URL"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+$('tetap').onclick = () => $('putar').classList.add('tutup');
+const gagal = pesan => { $('maju').hidden = true; $('ket').textContent = 'Permainan gagal dimuat: ' + pesan; };
+const kurang = Engine.getMissingFeatures({threads: false});
+if (kurang.length) gagal(kurang.join(', '));
+else new Engine($GODOT_CONFIG).startGame({
+	onProgress: (ada, total) => {
+		if (total > 0) $('maju').value = ada / total; else $('maju').removeAttribute('value');
+		$('ket').textContent = 'Memuat permainan, ' + (ada / 1048576).toFixed(0) + ' MB';
+	},
+}).then(() => $('muat').remove(), e => gagal(e.message || e));
+}
+</script>
+</body>
+</html>

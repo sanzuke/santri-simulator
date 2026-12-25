@@ -3,7 +3,7 @@
 > Dokumen *living*: selalu mencerminkan kondisi sekarang. Edit di tempat, jangan
 > bikin versi baru. Riwayatnya ada di `git log -p docs/domain/business-flow.md`.
 
-**Terakhir diverifikasi:** 2026-12-25, tahap rencana (belum ada kode game)
+**Terakhir diverifikasi:** 2026-12-25, dengan prototipe satu hari
 
 ## Ringkasan
 
@@ -44,6 +44,18 @@ Permainan kecil yang muncul dua kali sehari, pagi dan sore. Waktu antre memotong
 4. Kejadian ditutup dengan makan mie bersama.
 
 Melapor kepada ustadz atau ketua ruangan tetap bisa dipilih, tetapi teman sekamar menganggapnya tidak lumrah. Masalah biasanya selesai di antara mereka sendiri karena kebersamaan.
+
+## Prototipe satu hari
+
+Satu hari Jumat, sekitar 5 menit, untuk menguji apakah iramanya menyenangkan.
+
+1. Bangun: langsung atau menunda. Menunda memajukan jam 9 menit.
+2. Antre kamar mandi. Setiap orang di depan memakan 6 menit. Selesai lewat 04.40 berarti terlambat Subuh.
+3. Subuh berjamaah. Yang terlambat push-up 20 kali, lalu semua belajar tiga kosakata Arab.
+4. Sarapan bertiga, lalu bersih-bersih kamar.
+5. Ke kota atau menonton TV. Keduanya berujung di gerbang lewat 17.00: terlambat sendiri, atau menjemput teman yang terlambat.
+6. Menyelinap dari sorot senter ustadz. Ketahuan berarti push-up bersama.
+7. Malam: teman yang rindu rumah, lalu catatan hari itu.
 
 ## Kejadian versi pertama
 
