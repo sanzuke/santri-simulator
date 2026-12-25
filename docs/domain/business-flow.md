@@ -3,7 +3,7 @@
 > Dokumen *living*: selalu mencerminkan kondisi sekarang. Edit di tempat, jangan
 > bikin versi baru. Riwayatnya ada di `git log -p docs/domain/business-flow.md`.
 
-**Terakhir diverifikasi:** 2026-12-25, dengan prototipe satu hari
+**Terakhir diverifikasi:** 2026-12-26, dengan prototipe satu hari
 
 ## Ringkasan
 
@@ -23,7 +23,11 @@ Pemain menjalani hari-hari santri dari lulus SD sampai kuliah. Versi pertama han
 | Magrib–Isya | Shalat berjamaah, belajar atau membaca Al-Qur'an |
 | Setelah Isya | Bebas, umumnya tidur sekitar 21.00 |
 
-**Irama mingguan:** boleh pulang Kamis sore; Jumat pagi bersih-bersih kamar; Jumat siang bebas sampai 17.00; Sabtu pagi Baiat di lapangan.
+**Irama mingguan:** boleh pulang Kamis sore; malam Jumat menonton film di teras atau mendengarkan cerita horor di radio; Jumat pagi bersih-bersih kamar, lalu main bola atau basket; Jumat siang bebas sampai 17.00; Sabtu pagi Baiat di lapangan.
+
+**Tempat makan dan TV:**
+- Semua santri makan di dapur. Makanan tidak boleh dibawa ke asrama, kecuali diantar untuk santri yang sakit.
+- TV hanya satu, di teras pondok, dan bisa ditonton semua santri.
 
 ## Ukuran pemain
 
@@ -41,21 +45,23 @@ Permainan kecil yang muncul dua kali sehari, pagi dan sore. Waktu antre memotong
 1. Seorang teman dimintai mie instan dan mengaku tidak punya, padahal di lemarinya ada banyak.
 2. Teman-teman mengetahuinya, lalu lemarinya dibobol. Pemain bisa ikut, menolak, atau memperingatkannya.
 3. Teman itu menangis. Ia tidak sakit hati, tetapi menjadikannya teguran untuk mulai berbagi.
-4. Kejadian ditutup dengan makan mie bersama.
+4. Kejadian ditutup dengan makan mie bersama di dapur.
 
 Melapor kepada ustadz atau ketua ruangan tetap bisa dipilih, tetapi teman sekamar menganggapnya tidak lumrah. Masalah biasanya selesai di antara mereka sendiri karena kebersamaan.
 
 ## Prototipe satu hari
 
-Satu hari Jumat, sekitar 5 menit, untuk menguji apakah iramanya menyenangkan.
+Malam Jumat sampai Jumat malam, sekitar 8 menit, untuk menguji apakah iramanya menyenangkan.
 
-1. Bangun: langsung atau menunda. Menunda memajukan jam 9 menit.
-2. Antre kamar mandi. Setiap orang di depan memakan 6 menit. Selesai lewat 04.40 berarti terlambat Subuh.
-3. Subuh berjamaah. Yang terlambat push-up 20 kali, lalu semua belajar tiga kosakata Arab.
-4. Sarapan bertiga, lalu bersih-bersih kamar.
-5. Ke kota atau menonton TV. Keduanya berujung di gerbang lewat 17.00: terlambat sendiri, atau menjemput teman yang terlambat.
-6. Menyelinap dari sorot senter ustadz. Ketahuan berarti push-up bersama.
-7. Malam: teman yang rindu rumah, lalu catatan hari itu.
+1. Malam Jumat, diacak: ada film di TV teras, atau tidak ada film dan mendengarkan radio di kamar. Begadang menurunkan tenaga dan membuat bangun 4 menit lebih lambat.
+2. Bangun: langsung atau menunda. Menunda memajukan jam 9 menit.
+3. Antre kamar mandi. Setiap orang di depan memakan 6 menit. Selesai lewat 04.40 berarti terlambat Subuh.
+4. Subuh berjamaah. Yang terlambat push-up 20 kali, lalu semua belajar tiga kosakata Arab.
+5. Sarapan bertiga di dapur. Pemain bisa mengantar makanan untuk teman yang demam di kamar.
+6. Bersih-bersih kamar, lalu main bola (40 detik) atau basket (5 lemparan).
+7. Ke kota atau menonton TV di teras. Keduanya berujung di gerbang lewat 17.00: terlambat sendiri, atau menjemput teman yang terlambat.
+8. Menyelinap dari sorot senter ustadz. Ketahuan berarti push-up bersama.
+9. Malam: teman yang rindu rumah, lalu catatan hari itu.
 
 ## Kejadian versi pertama
 
@@ -64,8 +70,8 @@ Satu hari Jumat, sekitar 5 menit, untuk menguji apakah iramanya menyenangkan.
 3. Dua minggu pertama: rindu rumah
 4. Kesiangan Subuh berjamaah
 5. Baiat pertama
-6. Makan sepiring bertiga
-7. Jumat bersih-bersih dan menonton TV
+6. Makan sepiring bertiga di dapur
+7. Malam Jumat di teras, lalu Jumat bersih-bersih dan olahraga
 8. Ke kota dan hampir terlambat kembali
 9. Kucing-kucingan saat sidak
 10. Kiriman uang berkurang saat krisis moneter

@@ -6,6 +6,7 @@ signal lanjut
 signal dipilih(nomor: int)
 signal aksi
 
+const TEBAL: Font = preload("res://assets/huruf/nunito-latin-700-normal.woff2")
 const TINTA := Color("2b1e2a")
 const KERTAS := Color("f7f1e0")
 const KUNING := Color("e8c65a")
@@ -18,8 +19,8 @@ const EKSPRESI := ["senyum", "sedih", "kaget", "tegas"]
 var pemilih: Callable
 var joystick := Vector2.ZERO
 
-var _judul: Font = load("res://assets/huruf/pixelify-sans-latin-400-normal.woff2")
-var _tebal: Font = load("res://assets/huruf/nunito-latin-700-normal.woff2")
+var _judul: Font = load("res://assets/huruf/baloo-2-latin-700-normal.woff2")
+var _tebal: Font = TEBAL
 var _arab: Font = load("res://assets/huruf/amiri-arabic-400-normal.woff2")
 var _jari := -1
 var _pusat := Vector2.ZERO
@@ -90,7 +91,6 @@ func _susun_status() -> void:
 	var baris := HBoxContainer.new()
 	baris.add_theme_constant_override("separation", 8)
 	kiri.add_child(baris)
-	# Angka 5 huruf Pixelify mirip S, jadi jam memakai Nunito.
 	jam.add_theme_font_override("font", _tebal)
 	jam.add_theme_font_size_override("font_size", 14)
 	baris.add_child(jam)
@@ -104,7 +104,7 @@ func _susun_status() -> void:
 
 
 func _perbarui() -> void:
-	jam.text = "Jumat " + Keadaan.jam()
+	jam.text = Keadaan.hari + " " + Keadaan.jam()
 	for anak in ukuran.get_children():
 		anak.queue_free()
 	for n in ["tenaga", "hati", "kepercayaan"]:
@@ -335,15 +335,15 @@ func ringkasan(baris: Array[String]) -> void:
 	k.add_theme_stylebox_override("panel", _kotak(KERTAS, 9))
 	k.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	k.grow_vertical = Control.GROW_DIRECTION_BOTH
-	k.custom_minimum_size.x = 340
+	k.custom_minimum_size.x = 360
 	_pasang(k, Control.PRESET_CENTER, Rect2())
 	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 1)
+	v.add_theme_constant_override("separation", 0)
 	k.add_child(v)
 	var j := Label.new()
 	j.text = "Catatan hari ini"
 	j.add_theme_font_override("font", _judul)
-	j.add_theme_font_size_override("font_size", 18)
+	j.add_theme_font_size_override("font_size", 16)
 	v.add_child(j)
 	for b in baris:
 		var l := Label.new()
@@ -353,7 +353,7 @@ func ringkasan(baris: Array[String]) -> void:
 		v.add_child(l)
 	var t := Button.new()
 	t.text = "Ulangi hari ini"
-	t.custom_minimum_size.y = 30
+	t.custom_minimum_size.y = 26
 	v.add_child(t)
 	if pemilih.is_null():
 		await t.pressed

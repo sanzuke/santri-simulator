@@ -10,7 +10,7 @@ const LAJU := 66.0
 const ZOOM_RUANGAN := 1.15
 const TINGGI_STATUS := 26.0
 ## Saat dialog terbuka, dunia digeser naik supaya tokoh tidak tertutup kotaknya.
-const GESER_DIALOG := 56.0
+const GESER_DIALOG := 70.0
 
 var ui := Antarmuka.new()
 var kamera := Camera2D.new()
@@ -22,6 +22,10 @@ var sibuk := true
 ## Tempat yang bisa didatangi: {id, di, label, isi}. `isi` adalah kalimat pemain untuk tempat yang bukan tujuan.
 var tempat: Array[Dictionary] = []
 var tujuan := ""
+## Tulisan tombol aksi selama permainan kecil. Kosong berarti tombol mengikuti tempat terdekat.
+var aksi_khusus := ""
+## Diisi pengujian: "film" atau "radio". Kosong berarti diacak.
+var paksa_malam := ""
 var _dekat: Dictionary = {}
 var _tanda := Sprite2D.new()
 var _waktu := 0.0
@@ -135,7 +139,7 @@ func _process(delta: float) -> void:
 			if (t.id == tujuan or t.isi != "") and jarak < paling:
 				paling = jarak
 				_dekat = t
-		ui.atur_aksi(_dekat.get("label", ""))
+		ui.atur_aksi(aksi_khusus if aksi_khusus != "" else _dekat.get("label", ""))
 	var di := letak_tujuan()
 	_tanda.visible = di.is_finite() and not sibuk
 	if _tanda.visible:

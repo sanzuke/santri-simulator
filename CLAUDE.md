@@ -14,8 +14,8 @@ python3 tools/buat_gambar.py     # buat ulang assets/gambar
 python3 -m http.server 8000      # lalu buka /uji-gaya/
 godot --path .                   # mainkan
 godot --headless --path . --import                      # sekali setelah klon atau menambah gambar
-godot --headless --path . -- --otomatis=baik            # mainkan satu hari otomatis sampai tamat
-godot --headless --path . -- --otomatis=nakal           # sama, lewat cabang terlambat dan ketahuan
+godot --headless --path . -- --otomatis=baik            # mainkan otomatis sampai tamat: film, bola, ke kota
+godot --headless --path . -- --otomatis=nakal           # sama: radio, basket, TV di teras, terlambat, ketahuan
 ```
 
 ## Dokumentasi
@@ -31,11 +31,14 @@ godot --headless --path . -- --otomatis=nakal           # sama, lewat cabang ter
 - Petak 16 px. Bingkai tokoh 24x36 px: baris bawah, samping, atas; 4 langkah per baris. Arah kiri dibuat dengan mencerminkan gambar samping.
 
 - Setelah mengubah cerita atau permainan kecil, jalankan kedua gaya `--otomatis`. Keduanya harus mencetak `TAMAT` dan keluar dengan kode 0.
-- Jangan pakai huruf Pixelify untuk angka: 5 terbaca seperti S. Pakai Nunito.
+- Judul dan nama memakai Baloo 2, teks memakai Nunito. Jangan pakai huruf piksel: pemilik proyek menilainya kurang jelas.
 - Isi game ada di `skrip/sehari.gd`; dunia di `skrip/utama.gd`; tampilan di `skrip/antarmuka.gd`.
 
 ## Aturan isi
 
+- Santri makan di dapur. Makanan hanya boleh dibawa ke asrama untuk santri yang sakit.
+- TV hanya ada satu, di teras pondok. Jangan menaruh TV di kamar.
+- Nama stasiun radio, film, dan acara nyata tidak dipakai. Cerita di radio dikarang sendiri.
 - Rokok tidak boleh muncul dalam gambar maupun teks. Baca ADR-0003.
 - Ayat, hadis, dan doa tidak pernah diketik ulang atau dibuat AI, dan harus diperiksa ustadz sebelum rilis.
 - Ibadah tidak diberi angka pahala atau tingkat iman.

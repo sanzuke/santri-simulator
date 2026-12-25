@@ -1,6 +1,6 @@
 class_name Sehari
 extends RefCounted
-## Cerita satu hari Jumat, dari bangun sebelum Subuh sampai tidur.
+## Cerita dari malam Jumat sampai Jumat malam.
 
 const SUBUH := 4 * 60 + 40
 const KATA := [
@@ -11,6 +11,7 @@ const KATA := [
 
 var u: Utama
 var ui: Antarmuka
+var begadang := false
 
 
 func _init(utama: Utama) -> void:
@@ -19,11 +20,13 @@ func _init(utama: Utama) -> void:
 
 
 func mulai() -> void:
+	await malam_jumat()
 	await bangun()
 	await antre()
 	await subuh()
 	await sarapan()
 	await bersih_bersih()
+	await olahraga()
 	var telat := await siang()
 	await sidak(telat)
 	await malam()
@@ -43,14 +46,108 @@ func _halaman(waktu: String, di: Vector2, tulisan := "") -> void:
 	u.tambah_tempat("masjid", Vector2(360, 112), "Masuk", "Masjid pondok. Bedugnya terdengar sampai ke sawah.")
 	u.tambah_tempat("kamar mandi", Vector2(71, 242), "Masuk", "Kamar mandi. Hampir selalu ada antreannya.")
 	u.tambah_tempat("jemuran", Vector2(272, 132), "Lihat", "Jemuran kami. Kaus kaki sering tertukar di sini.")
+	u.tambah_tempat("teras", Vector2(239, 106), "Masuk", "Teras pondok. TV-nya satu, ditonton semua santri.")
+	u.tambah_tempat("dapur", Vector2(522, 108), "Masuk", "Dapur. Semua santri makan di sini, bukan di asrama.")
+
+
+func _teras(waktu: String, di: Vector2, ramai: bool, tulisan := "") -> void:
+	await u.pindah("teras", waktu, di, tulisan)
+	if not ramai:
+		return
+	u.lokasi.add_child(CahayaTV.new())
+	var lembar := ["andi", "ketua-santai", "ujang", "asep", "ketua", "pemain", "ujang", "andi", "ketua-santai"]
+	if waktu != "malam":
+		lembar[2] = "asep"  # Ujang sedang sakit
+		lembar[6] = "ketua-santai"
+	for i in lembar.size():
+		u.tambah(lembar[i], Vector2(64 + (i % 5) * 38 + (i / 5) * 18, 104 + (i / 5) * 24), Vector2.UP).duduk()
+
+
+## Ujang sakit seharian, jadi ia selalu ada di ranjangnya.
+func _ujang_di_ranjang() -> void:
+	var ujang := u.tambah("ujang", Vector2(30, 176))
+	ujang.duduk()
+
+
+func _benda(nama: String, di: Vector2) -> Sprite2D:
+	var s := Sprite2D.new()
+	s.texture = load("res://assets/gambar/%s.png" % nama)
+	s.position = di
+	u.lokasi.add_child(s)
+	return s
+
+
+func malam_jumat() -> void:
+	begadang = false
+	var film := randf() < 0.5 if u.paksa_malam == "" else u.paksa_malam == "film"
+	await _teras("malam", Vector2(144, 184), film, "Pondok di tengah sawah, Garut 1997\nMalam Jumat, setelah Isya")
+	await ui.bicara("", "", "", "Geser jari atau pakai tombol panah untuk berjalan. Tekan tombol kuning untuk beraksi.")
+	if film:
+		await _film()
+	else:
+		await _radio()
+
+
+func _film() -> void:
+	u.tambah("rizal", Vector2(172, 158), Vector2.UP).duduk()
+	u.tambah_tempat("duduk", Vector2(144, 160), "Duduk")
+	await u.datangi("duduk", "Cari tempat di depan TV")
+	u.pemain.hadap(Vector2(144, 20))
+	u.pemain.duduk()
+	await ui.bicara("rizal", "senyum", "Rizal", "Sini, sini! Filmnya baru mulai. Satu pondok kumpul semua di teras.")
+	var p := await ui.pilih("rizal", "senyum", "Rizal", "Nonton sampai habis, kan? Besok libur, kok.", ["Sebentar saja, besok harus bangun Subuh.", "Sampai habis!"])
+	if p == 0:
+		Keadaan.ubah("tenaga", 4)
+		Keadaan.ubah("hati", 2)
+		Keadaan.catat("Malam Jumat kamu menonton film sebentar di teras.")
+	else:
+		_begadang("Malam Jumat kamu menonton film di teras sampai habis.")
+		await ui.bicara("rizal", "kaget", "Rizal", "Sudah selesai? Yah, padahal lagi seru-serunya.")
+
+
+func _radio() -> void:
+	var rizal := u.tambah("rizal", Vector2(144, 140))
+	await ui.bicara("rizal", "sedih", "Rizal", "TV-nya mati, malam ini tidak ada film. Ke kamar saja, ada cerita horor di radio.")
+	u.lokasi.remove_child(rizal)
+	rizal.queue_free()
+	await _halaman("malam", Vector2(239, 112))
+	await u.datangi("asrama", "Kembali ke kamar")
+	await _kamar("malam", Vector2(116, 146))
+	u.pemain.hadap(Vector2(170, 146))
+	u.pemain.duduk()
+	u.tambah("rizal", Vector2(174, 146), Vector2.LEFT).duduk()
+	u.tambah("asep", Vector2(128, 114)).duduk()
+	u.tambah("andi", Vector2(160, 114)).duduk()
+	_benda("radio", Vector2(145, 140))
+	await ui.bicara("rizal", "tegas", "Rizal", "Sst! Kecilkan suaranya. Siaran dari Bandung sudah mulai.")
+	await ui.bicara("", "", "Radio", "Malam itu, penjaga sekolah mendengar langkah kaki di lorong. Padahal semua pintu sudah ia kunci.")
+	await ui.bicara("", "", "Radio", "Langkah itu makin dekat, lalu berhenti tepat di depan pintunya.")
+	await ui.bicara("andi", "kaget", "Andi", "Eh, itu suara apa di jendela?")
+	await ui.bicara("ketua", "tegas", "Ketua ruangan", "Ini aku! Suaranya kedengaran sampai luar. Jangan malam-malam.")
+	var p := await ui.pilih("asep", "kaget", "Asep", "Jantungku mau copot! Lanjut atau tidak?", ["Matikan, kita tidur.", "Dengarkan sampai habis."])
+	if p == 0:
+		Keadaan.ubah("tenaga", 4)
+		Keadaan.ubah("hati", 2)
+		Keadaan.catat("Malam Jumat kamu mendengarkan cerita horor di radio, lalu tidur.")
+	else:
+		_begadang("Malam Jumat kamu mendengarkan cerita horor di radio sampai habis.")
+		await ui.bicara("andi", "sedih", "Andi", "Siapa yang mau menemaniku ke kamar mandi?")
+
+
+func _begadang(kalimat: String) -> void:
+	begadang = true
+	Keadaan.ubah("tenaga", -10)
+	Keadaan.ubah("hati", 6)
+	Keadaan.catat(kalimat)
 
 
 func bangun() -> void:
-	await _kamar("subuh", Vector2(66, 150), "Pondok di tengah sawah, Garut 1997\nJumat, sebelum Subuh")
+	await _kamar("subuh", Vector2(66, 150), "Jumat, sebelum Subuh")
+	Keadaan.atur_jam(4, 14 if begadang else 10, "Jumat")
 	var ketua := u.tambah("ketua", Vector2(92, 150), Vector2.LEFT)
 	u.pemain.hadap(ketua.position)
 	await ui.bicara("ketua", "tegas", "Ketua ruangan", "Bangun, bangun! Sebentar lagi Subuh. Antrean kamar mandi sudah panjang!")
-	var p := await ui.pilih("pemain-santai", "sedih", "Kamu", "Mata masih berat sekali.", ["Langsung bangun.", "Lima menit lagi..."])
+	var p := await ui.pilih("pemain-santai", "sedih", "Kamu", "Semalam tidur terlalu larut. Mata berat sekali." if begadang else "Mata masih berat sekali.", ["Langsung bangun.", "Lima menit lagi..."])
 	if p == 0:
 		Keadaan.ubah("tenaga", -4)
 	else:
@@ -107,10 +204,19 @@ func subuh() -> void:
 func sarapan() -> void:
 	u.pakaian = "pemain-santai"
 	Keadaan.atur_jam(6, 0)
-	await _kamar("pagi", Vector2(116, 134), "Sarapan")
-	u.tambah("rizal", Vector2(174, 134), Vector2.LEFT)
-	u.tambah("asep", Vector2(146, 112))
-	u.pemain.hadap(Vector2(160, 134))
+	await _halaman("pagi", Vector2(360, 114))
+	await u.datangi("dapur", "Sarapan di dapur")
+	await u.pindah("dapur", "pagi", Vector2(116, 114))
+	for t in [["ketua-santai", Vector2(34, 112), Vector2.RIGHT], ["andi", Vector2(78, 112), Vector2.LEFT], ["ketua", Vector2(212, 170), Vector2.RIGHT],
+			["pemain", Vector2(254, 170), Vector2.LEFT], ["andi", Vector2(56, 152), Vector2.DOWN]]:
+		u.tambah(t[0], t[1], t[2]).duduk()
+	for di in [Vector2(56, 112), Vector2(233, 168), Vector2(56, 170)]:
+		_benda("nampan", di)
+	_benda("nampan", Vector2(144, 114))
+	u.tambah("rizal", Vector2(172, 114), Vector2.LEFT).duduk()
+	u.tambah("asep", Vector2(144, 98)).duduk()
+	u.pemain.hadap(Vector2(172, 114))
+	u.pemain.duduk()
 	await ui.bicara("rizal", "senyum", "Rizal", "Piringnya habis. Kita bertiga pakai tutup panci ini saja!")
 	var p := await ui.pilih("asep", "senyum", "Asep", "Tempenya tinggal satu, nih.", ["Bagi tiga saja.", "Buat Rizal, dia belum makan dari semalam.", "Ambil cepat-cepat!"])
 	Keadaan.ubah("tenaga", 15)
@@ -128,11 +234,42 @@ func sarapan() -> void:
 			Keadaan.ubah("kepercayaan", -4)
 			Keadaan.catat("Kamu menyambar tempe terakhir.")
 			await ui.bicara("asep", "kaget", "Asep", "Cepat sekali tangannya! Awas, besok kubalas.")
+	await _antar_makanan()
+
+
+func _antar_makanan() -> void:
+	var p := await ui.pilih("ketua-santai", "sedih", "Ketua ruangan", "Ujang demam di kamar. Makan memang harus di dapur, tapi untuk yang sakit boleh diantar. Siapa yang mau?", ["Aku yang antar.", "Yang lain saja, aku mau istirahat."])
+	if p == 1:
+		Keadaan.ubah("tenaga", 3)
+		Keadaan.ubah("kepercayaan", -2)
+		Keadaan.catat("Ketua ruangan yang mengantar makanan untuk Ujang.")
+		return
+	await _halaman("pagi", Vector2(522, 112))
+	_bawa_piring()
+	await u.datangi("asrama", "Antar makanan untuk Ujang")
+	await _kamar("pagi", Vector2(144, 188))
+	_ujang_di_ranjang()
+	_bawa_piring()
+	u.tambah_tempat("ujang", Vector2(60, 156), "Beri")
+	await u.datangi("ujang", "Beri makanan kepada Ujang")
+	u.pemain.hadap(Vector2(30, 156))
+	Keadaan.ubah("hati", 4)
+	Keadaan.ubah("kepercayaan", 5)
+	Keadaan.catat("Kamu mengantar makanan dari dapur untuk Ujang yang sakit.")
+	await ui.bicara("ujang", "sedih", "Ujang", "Makasih, ya. Kepalaku masih pusing. Piringnya nanti kukembalikan ke dapur.")
+
+
+func _bawa_piring() -> void:
+	var piring := Sprite2D.new()
+	piring.texture = load("res://assets/gambar/piring.png")
+	piring.position = Vector2(0, -9)
+	u.pemain.add_child(piring)
 
 
 func bersih_bersih() -> void:
 	Keadaan.atur_jam(7, 0)
 	await _kamar("pagi", Vector2(144, 170), "Jumat bersih-bersih")
+	_ujang_di_ranjang()
 	u.tambah("ketua-santai", Vector2(200, 100))
 	u.tambah("andi", Vector2(224, 160), Vector2.LEFT)
 	await ui.bicara("ketua-santai", "tegas", "Ketua ruangan", "Sapu semua debunya! Kalau selesai cepat, kita bebas sampai sore.")
@@ -166,21 +303,53 @@ func bersih_bersih() -> void:
 		await ui.bicara("ketua-santai", "tegas", "Ketua ruangan", "Masih ada debu di pojok. Ya sudah, sisanya kita sapu bareng.")
 
 
+func olahraga() -> void:
+	Keadaan.atur_jam(8, 30)
+	await _halaman("pagi", Vector2(300, 142), "Jumat pagi di lapangan")
+	u.tempat.clear()
+	var asep := u.tambah("asep", Vector2(326, 142), Vector2.LEFT)
+	u.pemain.hadap(asep.position)
+	var p := await ui.pilih("asep", "senyum", "Asep", "Bola atau basket? Yang kalah menimba air!", ["Main bola.", "Main basket."])
+	if p == 0:
+		asep.queue_free()
+		u.pemain.position = Vector2(270, 200)
+		await ui.bicara("", "", "", "Dekati bola untuk menggiringnya. Tekan Tendang untuk menembak ke gawang kanan.")
+		var skor := await Bola.jalankan(u)
+		var hasil := "menang" if skor.x > skor.y else ("kalah" if skor.x < skor.y else "seri")
+		Keadaan.catat("Main bola di lapangan: %s %d lawan %d." % [hasil, skor.x, skor.y])
+		await ui.bicara("asep", "kaget" if hasil == "menang" else "senyum", "Asep", {"menang": "Curang! Kiperku kelilipan debu.", "kalah": "Nah, ember timbanya di sana, ya!", "seri": "Seri! Berarti kita menimba berdua."}[hasil])
+	else:
+		await ui.tutup_tirai()
+		asep.position = Vector2(566, 214)
+		u.pemain.position = Vector2(517, 214)
+		var ring := _benda("ring", Basket.RING)
+		ring.offset = Vector2(0, -28)
+		await ui.buka_tirai()
+		await ui.bicara("", "", "", "Tekan Lempar saat penanda ada di bagian hijau. Kamu punya lima lemparan.")
+		var masuk := await Basket.jalankan(u)
+		Keadaan.catat("Main basket: %d dari %d lemparan masuk." % [masuk, Basket.LEMPARAN])
+		await ui.bicara("asep", "kaget" if masuk >= 3 else "senyum", "Asep", "Tanganmu pakai lem, ya?" if masuk >= 3 else "Ring-nya memang pelit. Besok coba lagi!")
+	Keadaan.ubah("tenaga", -10)
+	Keadaan.ubah("hati", 7)
+
+
 ## Mengembalikan benar kalau pemain sendiri yang terlambat pulang dari kota.
 func siang() -> bool:
 	Keadaan.atur_jam(13, 0)
 	await _kamar("pagi", Vector2(110, 170), "Bebas sampai pukul 17.00")
+	_ujang_di_ranjang()
 	u.tambah("asep", Vector2(140, 170), Vector2.LEFT)
 	u.pemain.hadap(Vector2(140, 170))
-	var p := await ui.pilih("asep", "senyum", "Asep", "Aku mau ke kota, beli sampo sama mie instan. Ikut?", ["Ikut ke kota.", "Di pondok saja, mau nonton TV."])
+	var p := await ui.pilih("asep", "senyum", "Asep", "Aku mau ke kota, beli sampo sama mie instan. Ikut?", ["Ikut ke kota.", "Di pondok saja, nonton TV di teras."])
 	if p == 1:
 		Keadaan.ubah("hati", 5)
+		await _teras("sore", Vector2(144, 160), true, "Di teras, satu pondok berebut memilih acara")
 		Keadaan.atur_jam(17, 25)
-		await ui.tutup_tirai("Satu ruangan berebut memilih acara TV")
-		await ui.buka_tirai(1.4)
+		var rizal := u.tambah("rizal", Vector2(174, 160), Vector2.LEFT)
+		u.pemain.hadap(rizal.position)
 		await ui.bicara("rizal", "kaget", "Rizal", "Sudah lewat jam lima, Asep belum pulang! Ustadz sudah mulai keliling.")
 		await ui.bicara("pemain-santai", "tegas", "Kamu", "Aku jemput ke gerbang. Jangan bilang siapa-siapa dulu.")
-		Keadaan.catat("Kamu menonton TV bersama teman, lalu menjemput Asep di gerbang.")
+		Keadaan.catat("Kamu menonton TV di teras, lalu menjemput Asep di gerbang.")
 		return false
 	Keadaan.bayar(1500)
 	Keadaan.persediaan += 2
@@ -224,11 +393,12 @@ func sidak(telat: bool) -> void:
 func malam() -> void:
 	Keadaan.atur_jam(21, 0)
 	await _kamar("malam", Vector2(144, 180), "Malam, setelah Isya")
+	_ujang_di_ranjang()
 	u.tambah_tempat("andi", Vector2(214, 164), "Dekati")
 	u.tambah("andi", Vector2(224, 160), Vector2.RIGHT)
 	await u.datangi("andi", "Ada yang menangis pelan di pojok")
 	u.pemain.hadap(Vector2(224, 160))
-	var p := await ui.pilih("andi", "sedih", "Andi", "Aku... kangen rumah. Kamu jangan cerita ke yang lain, ya.", ["Duduk menemani sampai dia tenang.", "Ajak makan mie instan bertiga.", "Tidur saja, besok juga lupa."])
+	var p := await ui.pilih("andi", "sedih", "Andi", "Aku... kangen rumah. Kamu jangan cerita ke yang lain, ya.", ["Duduk menemani sampai dia tenang.", "Ajak ke dapur, masak mie instan.", "Tidur saja, besok juga lupa."])
 	match p:
 		0:
 			Keadaan.ubah("hati", 6)

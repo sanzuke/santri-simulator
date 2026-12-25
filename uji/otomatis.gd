@@ -1,7 +1,7 @@
 extends Node
 ## Memainkan satu hari tanpa orang, untuk memastikan ceritanya bisa ditamatkan.
-## godot --path . -- --otomatis=baik    (selalu pilihan pertama)
-## godot --path . -- --otomatis=nakal   (selalu pilihan terakhir, antre sambil melamun, sengaja ketahuan)
+## godot --path . -- --otomatis=baik    (selalu pilihan pertama: film, bola, ke kota)
+## godot --path . -- --otomatis=nakal   (selalu pilihan terakhir: radio, basket, TV di teras; antre sambil melamun, sengaja ketahuan)
 ## Tambahkan --foto=/folder untuk menyimpan tangkapan layar.
 
 var gaya := "baik"
@@ -15,6 +15,7 @@ var _posisi := Vector2.ZERO
 
 func _ready() -> void:
 	utama.ui.pemilih = _pilih
+	utama.paksa_malam = "film" if gaya == "baik" else "radio"
 	Engine.time_scale = 1.0 if "--pelan" in OS.get_cmdline_user_args() else 4.0
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--foto="):
@@ -53,9 +54,17 @@ func _physics_process(delta: float) -> void:
 		_diam = 0.0
 		return
 	var ke := u.letak_tujuan()
+	var langsung := false
 	for anak in u.lokasi.get_children():
 		if anak is Sidak:
 			ke = Sidak.TUJUAN if gaya == "baik" else anak.penjaga[0].position
+		elif anak is Bola:
+			ke = anak.position
+			langsung = true
+			if anak.dibawa:
+				ke = Vector2(350, 200) if u.pemain.position.x < 340 else Vector2(400, 182)
+				if u.pemain.position.x > 346:
+					anak.tendang()
 		elif anak is Sprite2D and anak.texture.resource_path.ends_with("debu.png") and not ke.is_finite():
 			ke = anak.position
 	if not ke.is_finite():
@@ -64,7 +73,7 @@ func _physics_process(delta: float) -> void:
 		u.ui.joystick = Vector2.ZERO
 		u.ui.aksi.emit()
 		return
-	u.ui.joystick = _arah(ke)
+	u.ui.joystick = u.pemain.position.direction_to(ke) if langsung else _arah(ke)
 	_diam = _diam + delta if u.pemain.position.distance_to(_posisi) < 0.05 else 0.0
 	_posisi = u.pemain.position
 	if _diam > 6.0:

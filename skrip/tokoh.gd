@@ -4,14 +4,16 @@ extends CharacterBody2D
 ## Posisi node adalah titik kaki.
 
 const UKURAN := Vector2(24, 36)
+const TINGGI_DUDUK := 28.0
 
 var gambar := Sprite2D.new()
 var hitungan := 0.0
+var tinggi := UKURAN.y
 ## Kolom langkah dan baris arah. Memakai region yang dijepit supaya bingkai tetangga tidak ikut tergambar saat diperbesar.
 var bingkai := Vector2i.ZERO:
 	set(nilai):
 		bingkai = nilai
-		gambar.region_rect = Rect2(Vector2(nilai) * UKURAN, UKURAN)
+		gambar.region_rect = Rect2(Vector2(nilai) * UKURAN, Vector2(UKURAN.x, tinggi))
 
 
 static func buat(lembar: String, di: Vector2, pemain := false) -> Tokoh:
@@ -56,6 +58,13 @@ func gerak(arah: Vector2, kecepatan: float, delta: float) -> void:
 func langkah(delta: float) -> void:
 	hitungan += delta * 7.0
 	bingkai.x = (1 + int(hitungan)) % 4
+
+
+## Duduk bersila: kaki tidak digambar dan badan turun ke lantai.
+func duduk() -> void:
+	tinggi = TINGGI_DUDUK
+	gambar.offset.y = -TINGGI_DUDUK / 2.0
+	bingkai = bingkai
 
 
 func diam() -> void:

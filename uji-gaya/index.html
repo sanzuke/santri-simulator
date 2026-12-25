@@ -45,7 +45,7 @@ const room=document.createElement('canvas');room.width=288;room.height=208;const
 const view=$('#view'),v=view.getContext('2d'),act=$('#act'),talk=$('#talk'),stick=$('#stick');
 let time='pagi',lines=[],near=null,last=0,joy=null,keys={},clock=0;
 const me={n:'pemain',x:92,y:150,d:'down',f:0,m:0},ke={n:'ketua',x:206,y:128,d:'side',flip:1,f:0,m:0,wait:2,to:null};
-const solid=[[8,0,280,69],[12,79,48,133],[12,139,48,193],[240,79,276,133],[240,139,276,193],[232,48,278,73],[129,120,161,139],[54,164,77,182],[210,182,237,199]];
+const solid=[[8,0,280,69],[12,79,48,133],[12,139,48,193],[240,79,276,133],[240,139,276,193],[232,48,278,73],[54,164,77,182],[210,182,237,199]];
 const spots=[[206,128],[206,96],[120,92],[84,110],[200,170],[150,176]];
 const things=[
  {x:56,y:74,r:44,say:()=>[['pemain','senyum','Santri','Empat lemari kayu, satu untuk tiap santri. Punyaku yang paling kiri.'],['pemain','tegas','Santri','Gemboknya jangan sampai lupa dikunci.']]},

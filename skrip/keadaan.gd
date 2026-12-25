@@ -8,7 +8,8 @@ const AWAL := {"tenaga": 80, "hati": 50, "ilmu": 10, "kepercayaan": 50}
 var ukuran: Dictionary = AWAL.duplicate()
 var uang := 5000
 var persediaan := 2
-var menit := 4 * 60 + 10
+var hari := "Kamis"
+var menit := 20 * 60
 var catatan: Array[String] = []
 
 
@@ -16,7 +17,7 @@ func mulai_ulang() -> void:
 	ukuran = AWAL.duplicate()
 	uang = 5000
 	persediaan = 2
-	menit = 4 * 60 + 10
+	atur_jam(20, 0, "Kamis")
 	catatan.clear()
 	berubah.emit()
 
@@ -31,7 +32,8 @@ func bayar(jumlah: int) -> void:
 	berubah.emit()
 
 
-func atur_jam(jam: int, m: int) -> void:
+func atur_jam(jam: int, m: int, hari_baru := hari) -> void:
+	hari = hari_baru
 	menit = jam * 60 + m
 	berubah.emit()
 

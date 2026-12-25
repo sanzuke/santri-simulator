@@ -2,13 +2,13 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://8l285toxm8hh"
-path="res://.godot/imported/pixelify-sans-latin-400-normal.woff2-a19e3aff74ba1a4bd27f4e3c6a7dbb22.fontdata"
+uid="uid://cmefgna1a0e2y"
+path="res://.godot/imported/baloo-2-latin-700-normal.woff2-d4e1ef58c839003605af152def5628a9.fontdata"
 
 [deps]
 
-source_file="res://assets/huruf/pixelify-sans-latin-400-normal.woff2"
-dest_files=["res://.godot/imported/pixelify-sans-latin-400-normal.woff2-a19e3aff74ba1a4bd27f4e3c6a7dbb22.fontdata"]
+source_file="res://assets/huruf/baloo-2-latin-700-normal.woff2"
+dest_files=["res://.godot/imported/baloo-2-latin-700-normal.woff2-d4e1ef58c839003605af152def5628a9.fontdata"]
 
 [params]
 

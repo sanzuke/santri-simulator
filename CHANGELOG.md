@@ -6,8 +6,8 @@ Versi: [Semantic Versioning](https://semver.org/lang/id/)
 ## [Unreleased]
 
 ### Added
-- Prototipe satu hari Jumat di Godot: antre kamar mandi, Subuh dan push-up, kosakata Arab, sarapan bertiga, bersih-bersih, ke kota atau menonton TV, sidak, dan malam.
-- Gambar halaman pondok, masjid, kamar mandi, tiga teman, ustadz, serta pakaian santai.
+- Prototipe di Godot dari malam Jumat sampai Jumat malam: film di teras atau cerita horor di radio, antre kamar mandi, Subuh dan push-up, kosakata Arab, sarapan di dapur, mengantar makanan untuk teman yang sakit, bersih-bersih, bola atau basket, ke kota atau TV di teras, sidak, dan malam.
+- Gambar halaman pondok, masjid, kamar mandi, dapur, teras TV, lapangan basket, empat teman, ustadz, serta pakaian santai.
 - Mode `--otomatis` untuk memainkan satu hari sampai tamat tanpa orang.
 - Uji gaya gambar: satu kamar, dua tokoh, serta suasana pagi, sore, dan malam.
 - Dokumentasi awal: alur permainan, istilah, dan tiga keputusan teknis.

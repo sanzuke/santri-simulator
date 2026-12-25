@@ -22,6 +22,7 @@ CH['ketua-santai']=pakai('ketua',shirt='#e9e2cf',shd='#bdb39c',sar='#4a4038',sal
 CH['asep']=pakai('pemain',skin='#e0a87a',skd='#bd8259',shirt='#e8c65a',shd='#bd9836',sar='#5a4a45',sal='#5a4a45',sad='#42352f',celana=True)
 CH['rizal']=pakai('pemain',skin='#a8693f',skd='#84502f',hair='#1d1519',hh='#352a30',shirt='#4c9a6a',shd='#35734e',sar='#2f3f6a',sal='#2f3f6a',sad='#22304f',celana=True)
 CH['andi']=pakai('pemain',skin='#cf9060',skd='#a96f48',hair='#3a2620',hh='#5a3f34',shirt='#8a6fb8',shd='#665090',sar='#8d5a3c',sal='#c98a52',sad='#6e432d')
+CH['ujang']=pakai('pemain',skin='#d9a27a',skd='#b57d57',shirt='#79a9c9',shd='#5585a6',sar='#6b4a35',sal='#6b4a35',sad='#4f3626',celana=True)
 CH['ustadz']=pakai('ketua',skin='#cc8d5e',skd='#a86d45',shirt='#f4efe2',shd='#cfc7b8',sar='#33302f',sal='#33302f',sad='#232021',celana=True,kumis=True)
 for k in CH: CH[k]={a:(h(b[1:]) if isinstance(b,str) else tuple(h(z[1:]) for z in b) if isinstance(b,tuple) else b) for a,b in CH[k].items()}
 def char(c,d,f):
@@ -204,9 +205,8 @@ for y in range(101,156):
         im.putpixel((x,y),h(c))
 for q in range(102,187): 
     p=im.getpixel((q,157)); im.putpixel((q,157),tuple(int(v*.75) for v in p[:3])+(255,))
-# tutup panci berisi nasi
-g.ellipse((129,116,161,139),fill=h('2b1e2a')); g.ellipse((130,117,160,137),fill=h('b9bdc9')); g.ellipse((132,118,158,134),fill=h('8f95a6')); g.ellipse((134,117,156,131),fill=h('fffaf0')); g.ellipse((138,118,150,125),fill=h('ffffff')); B(148,122,155,128,'b5622f','e08a4a'); R(137,125,141,127,'4c9a4c'); R(139,123,142,125,'c0392b')
-for x,y in((114,112),(170,112),(168,138)): B(x,y,x+6,y+8,'cfe8ea','ffffff'); R(x+1,y+4,x+5,y+7,'b5703a')
+# kitab di tikar; makanan tidak boleh dibawa ke asrama
+B(132,120,144,129,'2f7a55','4f9f76'); L(133,126,143,126,'f7f1e0'); B(148,124,158,132,'b23a3a','d8553f'); L(149,129,157,129,'f7f1e0')
 # koper, ember, sapu, sandal
 B(54,164,76,181,'7a4a5e','a56d84','54303f'); R(54,170,76,171,'54303f'); R(61,161,69,163,'2b1e2a'); R(63,170,67,173,'e8c65a')
 B(210,182,224,196,'3f86b8','86c3e6','2a5f88'); g.arc((209,176,225,190),180,360,fill=h('8c8c99')); L(230,164,230,192,'c78a52'); L(231,164,231,192,'8d5a3c'); g.polygon([(226,192),(235,192),(237,198),(224,198)],fill=h('e0b34c'))
@@ -249,25 +249,25 @@ def genteng(x0,y0,x1,y1,miring,a='b5532f',b='8f3f25',c='d0703f'):
         if (y-y0)%5 in(1,2):
             for x in range(l+((y-y0)//5%2)*3,r2,6): im.putpixel((x,y),h(c))
     L(int(x0+miring),y0-1,int(x1-miring),y0-1,'2b1e2a'); L(x0-1,y1+1,x1+1,y1+1,'2b1e2a')
-# ---- halaman 480x320
-kanvas(480,320,'7fb05b')
-for _ in range(900):
-    x,y=random.randint(0,478),random.randint(0,318); c=random.choice(('8dbd66','6f9f4f','75a654')); R(x,y,x+random.randint(0,2),y,c)
+# ---- halaman 640x320
+kanvas(640,320,'7fb05b')
+for _ in range(1200):
+    x,y=random.randint(0,638),random.randint(0,318); c=random.choice(('8dbd66','6f9f4f','75a654')); R(x,y,x+random.randint(0,2),y,c)
 def jalan(x0,y0,x1,y1):
     R(x0-1,y0,x1+1,y1,'b58a58'); R(x0,y0,x1,y1,'d0a670')
     for _ in range((x1-x0)*(y1-y0)//40): x,y=random.randint(x0,x1-2),random.randint(y0,y1); R(x,y,x+2,y,random.choice(('c0955f','ddb886')))
 R(196,150,404,250,'b58a58'); jalan(198,152,402,248); g.ellipse((280,180,320,220),outline=h('f4e6c4')); L(300,152,300,248,'f4e6c4'); R(200,154,400,154,'f4e6c4'); R(200,246,400,246,'f4e6c4')
-jalan(96,98,112,140); jalan(96,126,372,140); jalan(352,106,368,140); jalan(230,140,250,319); jalan(64,234,240,246); jalan(150,140,164,236)
+jalan(96,98,112,140); jalan(96,126,530,140); jalan(352,106,368,140); jalan(230,140,250,319); jalan(64,234,240,246); jalan(150,140,164,236); jalan(232,98,246,128); jalan(514,102,530,140); jalan(508,140,522,168)
 # sawah di selatan dan timur
-for x0,y0,x1,y1 in((0,284,222,319),(258,284,479,319),(446,0,479,284)):
+for x0,y0,x1,y1 in((0,284,222,319),(258,284,639,319),(606,0,639,284)):
     R(x0,y0,x1,y1,'6e432d'); R(x0+1,y0+2,x1,y1,'5d8f9a')
     for y in range(y0+4,y1,5):
         for x in range(x0+3,x1-1,5): L(x,y,x,y-2,'8fd06a'); L(x+1,y,x+1,y-1,'4f9e4a')
     R(x0,(y0+y1)//2,x1,(y0+y1)//2+1,'8d6a3f')
 # pagar dan gerbang
-for x in list(range(0,222,8))+list(range(260,446,8)): B(x,268,x+5,280,'e9e2cf','fffaf0','bdb39c')
-R(0,273,221,274,'bdb39c');R(260,273,446,274,'bdb39c')
-for y in range(4,270,8): B(438,y,443,y+6,'e9e2cf','fffaf0','bdb39c')
+for x in list(range(0,222,8))+list(range(260,606,8)): B(x,268,x+5,280,'e9e2cf','fffaf0','bdb39c')
+R(0,273,221,274,'bdb39c');R(260,273,606,274,'bdb39c')
+for y in range(4,270,8): B(598,y,603,y+6,'e9e2cf','fffaf0','bdb39c')
 for x in(220,254): B(x,254,x+7,282,'5f9f7c','b9dcc0','3f7359'); B(x-1,250,x+8,255,'e9f3dc')
 # asrama
 gelap(24,97,186,101); B(24,56,184,96,'b9dcc0'); R(25,82,183,95,'5f9f7c'); L(25,81,183,81,'e9f3dc'); genteng(16,18,192,58,16)
@@ -283,11 +283,61 @@ gelap(22,233,122,237); B(24,196,120,232,'c4c8cf','dfe3e8','8f95a6'); genteng(18,
 for x in(34,64,94): B(x,206,x+14,232,'4f8bb3','79b4d6','3a6a8c'); im.putpixel((x+11,219),h('e8c65a'))
 B(128,214,144,234,'3f86b8','86c3e6','2a5f88'); R(130,216,142,218,'bfe6f5')
 # jemuran, gawang, pohon
-for x in(250,292): B(x,104,x+2,126,'8d5a3c')
-L(252,106,292,106,'2b1e2a')
-for x,c in((255,'d8553f'),(264,'f4efe2'),(273,'3b4a78'),(282,'2f7a55')): B(x,107,x+7,119,c)
-for x in(196,400): B(x,186,x+4,214,'fffaf0')
+for x in(136,178): B(x,100,x+2,122,'8d5a3c')
+L(138,102,178,102,'2b1e2a')
+for x,c in((141,'d8553f'),(150,'f4efe2'),(159,'3b4a78'),(168,'2f7a55')): B(x,103,x+7,115,c)
+for x in(196,400): B(x,178,x+4,222,'fffaf0')
+# teras dengan TV bersama
+gelap(202,99,278,103); B(202,60,276,98,'e9e2cf'); R(203,90,275,97,'c98a6a'); L(203,90,275,90,'8f5a3c'); genteng(196,30,282,62,10)
+B(228,66,250,82,'4a4038','6b5a4a','2b2522'); R(231,69,244,79,'9ed8ee'); R(232,70,237,72,'e4f6fb'); B(226,82,252,88,'8d5a3c','c78a52')
+for x in(204,270): B(x,62,x+4,98,'f7f1e0','ffffff','c9b98f')
+# dapur
+gelap(462,101,582,105); B(462,56,580,100,'f1dfb8'); R(463,88,579,99,'b5622f'); L(463,87,579,87,'8f3f25'); B(552,8,562,32,'8f95a6','b9bdc9'); genteng(454,26,588,58,14)
+B(511,68,533,100,'6e432d'); R(514,71,530,99,'8d5a3c'); L(522,71,522,99,'6e432d')
+for x in(472,546): B(x,66,x+26,82,'8d5a3c'); R(x+2,68,x+24,80,'3a2a2a'); R(x+4,74,x+12,80,'b9bdc9'); R(x+15,72,x+22,80,'8f95a6')
+# lapangan basket
+R(446,166,588,250,'5f6774'); R(447,167,587,249,'8f95a6'); R(449,169,585,247,'9aa1b1')
+for a in((452,172,582,244),): g.rectangle(a,outline=h('f4f6fa'))
+g.rectangle((496,172,538,204),outline=h('f4f6fa')); g.arc((496,186,538,222),0,180,fill=h('f4f6fa'))
 im.save(KELUARAN/'halaman.png')
+# ---- dapur 288x208
+kanvas(288,208,'2b1e2a')
+R(8,4,279,55,'f1dfb8'); R(8,40,279,55,'b5622f'); L(8,39,279,39,'8f3f25'); R(8,4,279,6,'c9a978')
+for ty in range(56,200,16):
+    for tx in range(8,280,16): c=('c98a6a','bd7d5e')[((tx-8)//16+(ty-56)//16)%2]; R(tx,ty,min(279,tx+15),min(199,ty+15),c); L(tx,min(199,ty+15),min(279,tx+15),min(199,ty+15),'a66a4d')
+gelap(8,56,279,59)
+R(0,0,7,207,'8f5a3c');R(280,0,287,207,'8f5a3c');R(0,0,287,3,'8f5a3c');R(0,200,127,207,'8f5a3c');R(161,200,287,207,'8f5a3c');R(128,200,160,207,'c98a6a')
+B(12,40,88,68,'a89a8a','cfc2b0','7d7064')  # tungku dan dandang
+for x in(20,56): R(x+2,56,x+20,66,'2b1e2a'); R(x+5,60,x+17,66,'e8842f'); R(x+8,62,x+14,66,'ffd96a'); B(x,22,x+22,46,'9aa1b1','d5dade','6f7686'); B(x-2,20,x+24,25,'b9bdc9','e4e8ec'); B(x+8,16,x+14,20,'2b1e2a')
+B(112,14,176,40,'8d5a3c','c78a52')          # rak piring
+for x in range(116,166,9): g.ellipse((x,17,x+7,24),fill=h('fffaf0')); g.ellipse((x+2,19,x+5,22),fill=h('b9dcc0'))
+L(113,27,175,27,'6e432d')
+for x in range(116,170,9): B(x,30,x+5,37,'79b4d6','c4e6f0')
+B(196,44,274,70,'8d5a3c','d39a5e','6e432d') # meja lauk
+for x,c in((202,'e0b34c'),(226,'4c9a4c'),(250,'b5622f')): g.ellipse((x,42,x+18,54),fill=h('2b1e2a')); g.ellipse((x+1,43,x+17,53),fill=h('d5dade')); g.ellipse((x+3,44,x+15,51),fill=h(c))
+def tikar(x0,y0,x1,y1):
+    R(x0-1,y0-1,x1+1,y1+1,'2b1e2a')
+    for y in range(y0,y1+1):
+        for x in range(x0,x1+1):
+            a,b=(x-x0)//3,(y-y0)//3; c='e3c581' if (a+b)%2 else 'd3b06a'
+            if x<x0+3 or x>x1-3 or y<y0+3 or y>y1-3: c='b5472f' if (a+b)%3 else 'e8d9a0'
+            im.putpixel((x,y),h(c))
+for x in(24,112,200): tikar(x,92,x+64,120); tikar(x,150,x+64,178)
+im.save(KELUARAN/'dapur.png')
+# ---- teras 288x208, TV bersama di atas lemari
+kanvas(288,208,'7fb05b')
+for _ in range(300): x,y=random.randint(0,286),random.randint(0,207); R(x,y,x+1,y,random.choice(('8dbd66','6f9f4f')))
+R(20,0,267,57,'2b1e2a'); R(21,0,266,56,'f7f1e0'); R(21,40,266,56,'5f9f7c'); L(21,39,266,39,'3f7359')
+for x in(34,214): B(x,8,x+40,34,'8d5a3c','c78a52'); R(x+3,11,x+18,31,'9ed8ee'); R(x+22,11,x+37,31,'7cc0dc')
+for ty in range(58,184,14):
+    for tx in range(20,268,14): c=('d9c3a0','cdb48f')[((tx-20)//14+(ty-58)//14)%2]; R(tx,ty,min(267,tx+13),min(183,ty+13),c); L(tx,min(183,ty+13),min(267,tx+13),min(183,ty+13),'b89f7a')
+R(20,184,267,191,'a58a66'); R(20,184,267,184,'e9dcc0'); L(20,192,267,192,'2b1e2a'); R(112,192,175,199,'b89f7a'); L(112,200,175,200,'2b1e2a')
+gelap(20,58,267,61)
+B(118,38,170,66,'8d5a3c','c78a52','6e432d'); L(144,40,144,65,'6e432d'); R(140,52,141,54,'e8c65a'); R(147,52,148,54,'e8c65a')
+B(122,8,166,38,'4a4038','6b5a4a','2b2522'); R(126,12,153,34,'2b1e2a'); R(127,13,152,33,'9ed8ee'); R(129,15,136,18,'e4f6fb'); R(158,13,162,16,'e8c65a'); R(158,20,162,21,'8f95a6'); R(158,24,162,25,'8f95a6'); L(140,8,132,0,'8f95a6'); L(146,8,156,0,'8f95a6')
+for x in(20,256): B(x,60,x+11,186,'e9f3dc','ffffff','b9dcc0'); B(x-2,180,x+13,190,'5f9f7c')
+for x in(4,274): B(x,150,x+9,162,'b5622f','d0703f'); g.ellipse((x-3,136,x+12,152),fill=h('3f7a45')); g.ellipse((x,138,x+8,146),fill=h('86bd62'))
+im.save(KELUARAN/'teras.png')
 # ---- masjid 288x208
 kanvas(288,208,'2b1e2a')
 R(8,4,279,55,'f7f1e0'); R(8,40,279,55,'5f9f7c'); R(8,39,279,39,'3f7359'); R(8,4,279,6,'c9b98f')
@@ -325,6 +375,17 @@ im.save(KELUARAN/'kamar-mandi.png')
 # ---- pohon dipisah supaya tokoh bisa berjalan di belakangnya; titik tanah di (24, 56)
 kanvas(48,64,'000000'); im.paste((0,0,0,0),(0,0,48,64)); pohon(24,56); im.save(KELUARAN/'pohon.png')
 # ---- benda kecil
+d=new(34,25); q=ImageDraw.Draw(d); q.ellipse((1,1,31,23),fill=h('b9bdc9')); q.ellipse((3,2,29,20),fill=h('8f95a6')); q.ellipse((5,1,27,17),fill=h('fffaf0')); q.ellipse((8,2,20,10),fill=h('ffffff')); q.rectangle((19,7,25,12),fill=h('b5622f')); q.line((19,7,25,7),fill=h('e08a4a')); q.rectangle((8,10,12,12),fill=h('4c9a4c')); q.rectangle((10,8,13,10),fill=h('c0392b')); outline(d).save(KELUARAN/'nampan.png')
+d=new(16,11); q=ImageDraw.Draw(d); q.ellipse((1,2,14,9),fill=h('d5dade')); q.ellipse((3,1,12,6),fill=h('fffaf0')); q.rectangle((8,3,11,5),fill=h('b5622f')); outline(d).save(KELUARAN/'piring.png')
+d=new(26,20); q=ImageDraw.Draw(d); q.rectangle((1,6,24,18),fill=h('4a4038')); q.line((1,6,24,6),fill=h('8d7a68')); q.ellipse((3,8,11,16),fill=h('1f1a18')); q.ellipse((5,10,9,14),fill=h('8f95a6')); q.rectangle((14,9,22,11),fill=h('e8c65a')); q.rectangle((14,14,16,16),fill=h('d5dade')); q.rectangle((19,14,21,16),fill=h('d5dade')); q.line((20,5,24,1),fill=h('b9bdc9')); outline(d).save(KELUARAN/'radio.png')
+for nama,dasar,garis in(('bola','f7f1e0','2b1e2a'),('bola-basket','d8773a','6e3218')):
+    d=new(11,11); q=ImageDraw.Draw(d); q.ellipse((1,1,9,9),fill=h(dasar)); q.line((5,1,5,9),fill=h(garis)); q.line((1,5,9,5),fill=h(garis))
+    if nama=='bola': q.rectangle((1,1,9,9),fill=(0,0,0,0)); q.ellipse((1,1,9,9),fill=h(dasar)); q.rectangle((4,4,6,6),fill=h(garis)); q.point([(5,1),(1,5),(9,5),(3,9),(7,9)],fill=h(garis))
+    outline(d).save(KELUARAN/(nama+'.png'))
+kanvas(40,64,'000000'); im.paste((0,0,0,0),(0,0,40,64))  # ring basket; titik tanah di (20, 60)
+B(18,20,22,60,'8f95a6','d5dade'); B(4,2,36,26,'fffaf0'); g.rectangle((13,11,27,21),outline=h('d8553f')); R(13,24,27,25,'d8553f')
+for x in(14,18,22,26): L(x,26,16+(x-14)//2,34,'f4efe2')
+L(15,30,25,30,'f4efe2'); im.save(KELUARAN/'ring.png')
 d=new(14,9); q=ImageDraw.Draw(d); q.ellipse((1,2,12,8),fill=h('b9a08a')); q.ellipse((3,1,9,6),fill=h('d9c6b0')); q.point([(2,1),(12,2),(6,0)],fill=h('8a7360')); outline(d).save(KELUARAN/'debu.png')
 d=new(11,10); q=ImageDraw.Draw(d); q.polygon([(1,1),(9,1),(9,4),(5,8),(1,4)],fill=h('e8c65a')); q.line((1,1,9,1),fill=h('fff0a8')); outline(d).save(KELUARAN/'tanda.png')
 d=Image.new('RGBA',(32,32),h('3f7359')); d.alpha_composite(portrait(CH['pemain'],'senyum').resize((32,32),0)); d.resize((256,256),0).save(KELUARAN/'ikon.png')

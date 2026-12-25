@@ -12,6 +12,9 @@
 | Sidak | `sidak` | Pemeriksaan mendadak oleh ustadz | |
 | Antre | `antre` | Menunggu giliran kamar mandi, pagi dan sore | |
 | Persediaan | `persediaan` | Sampo, sabun, dan pasta gigi milik pemain | Dibeli dengan uang saku |
+| Dapur | `dapur` | Tempat memasak sekaligus tempat semua santri makan | Bukan di asrama |
+| Teras | `teras` | Teras pondok dengan satu TV bersama | |
+| Malam Jumat | `malam_jumat` | Kamis malam | Malam sebelum hari Jumat, bukan Jumat malam |
 | Caturwulan | `cawu` | Sepertiga tahun ajaran, sekitar 4 bulan | |
 | Hati | `hati` | Ukuran perasaan pemain | Bukan ukuran iman |
 | Kepercayaan | `kepercayaan` | Penilaian ustadz dan teman | |
