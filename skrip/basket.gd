@@ -38,7 +38,6 @@ func _mainkan() -> void:
 		var lebar := 0.26 - n * 0.03
 		hijau = Vector2(0.72 - lebar / 2, 0.72 + lebar / 2)
 		judul = "Lemparan %d, masuk %d" % [n + 1, masuk]
-		pesan = ""
 		ditekan = false
 		u.ui.atur_aksi("Lempar!")
 		var waktu := 0.0
@@ -53,10 +52,9 @@ func _mainkan() -> void:
 		await _terbang(bola, LUBANG if tepat else LUBANG + Vector2(12 if fase > 0.72 else -12, -6), 34.0, 0.6)
 		if tepat:
 			masuk += 1
-			pesan = "Masuk!"
+			judul = "Masuk! Jadi %d" % masuk
 		else:
-			pesan = "Kena ring"
-		judul = "Lemparan %d, masuk %d" % [n + 1, masuk]
+			judul = "Kena ring, tetap %d" % masuk
 		await _terbang(bola, RING + Vector2(0 if tepat else 30, 14), 0.0 if tepat else 12.0, 0.4)
 		await u.jeda(0.4)
 	bola.queue_free()

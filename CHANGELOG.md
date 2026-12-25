@@ -16,4 +16,5 @@ Versi: [Semantic Versioning](https://semver.org/lang/id/)
 - Rencana permainan kecil antre kamar mandi, termasuk yang menyalip dan yang meminta sampo.
 
 ### Fixed
+- Tulisan "Masuk!" di permainan basket tidak lagi menimpa hitungan lemparan.
 - Tombol aksi sekarang bisa ditekan dengan jari kedua sambil memegang joystick.
