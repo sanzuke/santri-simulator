@@ -24,6 +24,7 @@ CH['rizal']=pakai('pemain',skin='#a8693f',skd='#84502f',hair='#1d1519',hh='#352a
 CH['andi']=pakai('pemain',skin='#cf9060',skd='#a96f48',hair='#3a2620',hh='#5a3f34',shirt='#8a6fb8',shd='#665090',sar='#8d5a3c',sal='#c98a52',sad='#6e432d')
 CH['ujang']=pakai('pemain',skin='#d9a27a',skd='#b57d57',shirt='#79a9c9',shd='#5585a6',sar='#6b4a35',sal='#6b4a35',sad='#4f3626',celana=True)
 CH['ustadz']=pakai('ketua',skin='#cc8d5e',skd='#a86d45',shirt='#f4efe2',shd='#cfc7b8',sar='#33302f',sal='#33302f',sad='#232021',celana=True,kumis=True)
+CH['ibu']=pakai('pemain',skin='#d9a27a',skd='#b57d57',shirt='#b8688a',shd='#94506e',sar='#7d4560',sal='#a0607e',sad='#64364c',jilbab=('#e9d8c0','#c9b493'),tall=1)
 for k in CH: CH[k]={a:(h(b[1:]) if isinstance(b,str) else tuple(h(z[1:]) for z in b) if isinstance(b,tuple) else b) for a,b in CH[k].items()}
 def char(c,d,f):
     im=new(24,36); g=ImageDraw.Draw(im); R=lambda x0,y0,x1,y1,col:g.rectangle((x0,y0,x1,y1),fill=col)
@@ -73,6 +74,7 @@ def char(c,d,f):
     if d=='side':
         head(5,17); R(5,y+1,9,y+10,c['hair']); R(4,y+3,5,y+8,c['hair']); R(6,y,16,y+3,c['hair']); R(8,y+1,13,y+1,c['hh'])
         R(9,y+6,10,y+8,c['skd']); R(14,y+6,15,y+8,O); im.putpixel((14,y+6),(255,255,255,255)); im.putpixel((13,y+10),h('e8846b')); R(16,y+10,17,y+10,c['skd']); im.putpixel((18,y+8),c['skin'])
+        if c.get('jilbab'): a,b=c['jilbab']; R(4,y-1,15,y+3,a); R(3,y+1,9,y+16,a); R(9,y+13,14,y+17,a); R(3,y+12,5,y+16,b); R(10,y+4,10,y+12,b)
         if c['peci']: R(5,y-1,16,y+3,c['peci'][0]); R(6,y-1,15,y-1,c['peci'][1]); R(5,y+4,7,y+8,c['hair']); R(8,y+4,15,y+4,c['skin'])
     else:
         head(4,19)
@@ -85,6 +87,11 @@ def char(c,d,f):
             if c.get('kumis'): R(9,y+9,14,y+9,c['hair'])
         else:
             R(4,y+1,19,y+9,c['hair']); R(5,y,18,y+10,c['hair']); R(7,y+2,14,y+2,c['hh']); R(8,y+11,15,y+12,c['skd']); R(3,y+6,3,y+7,c['skin']); R(20,y+6,20,y+7,c['skin'])
+        if c.get('jilbab'):
+            a,b=c['jilbab']
+            if d=='down':
+                R(5,y-1,18,y+3,a); R(3,y+1,5,y+15,a); R(18,y+1,20,y+15,b); R(5,y+13,18,y+17,a); R(7,y+18,16,y+18,b); R(6,y+4,17,y+4,b)
+            else: R(4,y-1,19,y+16,a); R(18,y,19,y+16,b); R(6,y+17,17,y+18,b); R(3,y+3,3,y+12,a); R(20,y+3,20,y+12,b)
         if c['peci']:
             R(4,y-1,19,y+3,c['peci'][0]); R(5,y-1,18,y-1,c['peci'][1]); R(18,y-1,19,y+3,h('17141f'))
             if d=='down': R(5,y+4,18,y+4,c['skin'])
@@ -112,6 +119,13 @@ def portrait(c,e):
         g.pieslice((11,4,53,38),180,360,fill=c['hair']); 
         for x,w in((14,7),(21,8),(30,6),(37,8),(45,6)): g.polygon([(x,19),(x+w,19),(x+w//2-2,26)],fill=c['hair'])
         for x in range(20,38): im.putpixel((x,9+abs(x-29)//5),c['hh']); im.putpixel((x,10+abs(x-29)//5),c['hh'])
+    if c.get('jilbab'):
+        a,b=c['jilbab']; muka=im.copy(); topeng=Image.new('L',(64,64),0); ImageDraw.Draw(topeng).ellipse((16,16,48,49),fill=255)
+        E(8,3,56,58,a); g.polygon([(9,38),(55,38),(60,64),(4,64)],fill=a); g.polygon([(46,40),(55,36),(60,64),(48,64)],fill=b); g.line((22,52,34,63),fill=b,width=2)
+        E(14,14,50,51,b); im.paste(muka,(0,0),topeng)
+        for y in range(16,50):
+            for x in range(16,49):
+                if im.getpixel((x,y)) in (c['hair'],c['hh']): im.putpixel((x,y),c['skin'])
     W=(255,250,240,255); ir=h('3b2320')
     by={'senyum':(27,27),'sedih':(28,25),'kaget':(25,25),'tegas':(26,29)}[e]
     g.line((19,by[0],26,by[1]),fill=c['hair'],width=2); g.line((37,by[1],44,by[0]),fill=c['hair'],width=2)
@@ -400,3 +414,49 @@ Image.new('RGBA',(432,432),h('3f7359')).save(KELUARAN/'ikon-latar.png')
 d=new(432,432); d.alpha_composite(portrait(CH['pemain'],'senyum').resize((256,256),0),(88,92)); d.save(KELUARAN/'ikon-depan.png')
 m=Image.new('RGBA',(432,432),(0,0,0,0)); terang=d.convert('L').point(lambda v:255 if v>70 else 0); terang.paste(255,(0,0,432,228)); terang.paste(255,(0,296,432,432)); terang.paste(255,(0,0,150,432)); terang.paste(255,(290,0,432,432))
 m.paste((255,255,255,255),(0,0),Image.composite(terang,Image.new('L',d.size,0),d.getchannel('A'))); m.save(KELUARAN/'ikon-siluet.png')
+
+# ---- kelas 288x208
+kanvas(288,208,'2b1e2a')
+R(8,4,279,55,'efe6cf'); R(8,40,279,55,'6f9fb5'); L(8,39,279,39,'4f7d94'); R(8,4,279,6,'c9b98f')
+for ty in range(56,200,12):
+    for tx in range(8,280,24): c=('b98d62','c4976b')[((tx-8)//24+(ty-56)//12)%2]; R(tx,ty,min(279,tx+23),ty+11,c); L(tx,ty+11,min(279,tx+23),ty+11,'9c734d')
+gelap(8,56,279,60)
+R(0,0,7,207,'4f7d94');R(280,0,287,207,'4f7d94');R(0,0,287,3,'4f7d94');R(0,200,127,207,'4f7d94');R(161,200,287,207,'4f7d94');R(128,200,160,207,'b98d62');L(8,200,127,200,'2b1e2a');L(161,200,279,200,'2b1e2a')
+B(88,9,200,45,'8d5a3c','c78a52','6e432d'); R(91,12,197,42,'2b1e2a'); R(92,13,196,41,'35594a')  # papan tulis
+for a,b,c in((100,18,34),(100,23,50),(100,28,42),(150,18,30),(150,23,18)): L(a,b,a+c,b,'cfe0d2')
+g.ellipse((166,27,180,37),outline=h('cfe0d2')); R(120,46,134,48,'f7f1e0'); R(150,46,160,49,'8d5a3c')
+for x in(18,50,212,244): B(x,10,x+24,34,'8d5a3c','c78a52'); R(x+3,13,x+11,31,'9ed8ee'); R(x+14,13,x+21,31,'7cc0dc')
+B(214,56,262,74,'b0713f','e0a868','7d4b2f'); B(222,56,234,64,'f7f1e0'); B(244,53,250,62,'d8553f')
+for y in(98,146):
+    for x in(24,90,162,228):
+        gelap(x+1,y+15,x+37,y+18); B(x,y,x+36,y+14,'c98d55','e8b87a','8d5a3c'); R(x+2,y+11,x+34,y+13,'9b5e38')
+        B(x+6,y+2,x+16,y+9,'f7f1e0'); L(x+11,y+3,x+11,y+8,'b7ae9f'); L(x+20,y+4,x+27,y+7,'e8c65a')
+im.save(KELUARAN/'kelas.png')
+# ---- rumah 288x208: ruang tamu
+kanvas(288,208,'2b1e2a')
+R(8,4,279,55,'f3dcc0'); R(8,44,279,55,'c98a6a'); L(8,43,279,43,'9c6348'); R(8,4,279,6,'c9a978')
+for x in range(20,276,16): L(x,8,x,42,'ead0b0')
+for ty in range(56,200,18):
+    for tx in range(8,280,18): c=('e2d6c0','d6c8ae')[((tx-8)//18+(ty-56)//18)%2]; R(tx,ty,min(279,tx+17),min(199,ty+17),c); L(tx,min(199,ty+17),min(279,tx+17),min(199,ty+17),'bfae90')
+gelap(8,56,279,60)
+R(0,0,7,207,'9c6348');R(280,0,287,207,'9c6348');R(0,0,287,3,'9c6348');R(0,200,127,207,'9c6348');R(161,200,287,207,'9c6348');R(128,200,160,207,'d6c8ae');L(8,200,127,200,'2b1e2a');L(161,200,279,200,'2b1e2a')
+B(28,10,70,38,'8d5a3c','c78a52'); R(31,13,47,35,'9ed8ee'); R(51,13,67,35,'7cc0dc'); R(26,8,33,40,'d8553f'); R(65,8,72,40,'d8553f')
+B(118,12,136,34,'e8c65a','fff0a8'); R(121,15,133,31,'9ed8ee'); g.ellipse((123,18,127,23),fill=h('b8688a')); g.ellipse((128,18,132,23),fill=h('3b4a78')); R(123,24,132,31,'5f9f7c')
+B(150,14,166,32,'8d5a3c'); g.ellipse((152,16,164,28),fill=h('f7f1e0')); L(158,22,158,18,'2b1e2a'); L(158,22,161,22,'c0453a')
+B(200,16,250,66,'a8683d','d39a5e','6e432d')  # lemari pajangan
+for y in(20,36): R(204,y,246,y+12,'5a3a2a')
+for x,c in((207,'79b4d6'),(217,'f7f1e0'),(227,'e0b34c'),(237,'79b4d6')): B(x,24,x+6,32,c); B(x,40,x+6,48,'f7f1e0' if c!='f7f1e0' else '4c9a6a')
+B(20,84,46,142,'b5622f','d8864a','8f3f25'); R(26,90,43,136,'e0b34c'); L(26,113,43,113,'b5622f')  # kursi rotan
+B(242,84,268,142,'b5622f','d8864a','8f3f25'); R(245,90,262,136,'e0b34c'); L(245,113,262,113,'b5622f')
+tikar(88,92,200,150)
+g.ellipse((122,106,166,134),fill=h('2b1e2a')); g.ellipse((123,107,165,133),fill=h('d5dade'))
+for x,y,c in((128,110,'fffaf0'),(146,110,'b5622f'),(137,120,'4c9a4c')): g.ellipse((x,y,x+14,y+10),fill=h('8f95a6')); g.ellipse((x+1,y+1,x+13,y+8),fill=h(c))
+im.save(KELUARAN/'rumah.png')
+# ---- warung koperasi; titik tanah di (24, 46)
+kanvas(48,48,'000000'); im.paste((0,0,0,0),(0,0,48,48))
+B(5,16,8,46,'8d5a3c'); B(39,16,42,46,'8d5a3c'); B(8,18,39,30,'5a3a2a'); B(4,29,43,45,'c98d55','e8b87a','8d5a3c'); R(6,37,41,37,'9b5e38')
+for x,c in((11,'d8553f'),(17,'79b4d6'),(23,'e8c65a'),(29,'4c9a6a'),(34,'f7f1e0')): B(x,22,x+4,29,c)
+for i in range(6): R(2+i*7+1,6,2+i*7+7,17,('d8553f','f7f1e0')[i%2]); R(2+i*7+1,16,2+i*7+7,18,('a83c30','cfc7b8')[i%2])
+g.rectangle((2,5,45,18),outline=h('2b1e2a')); im.save(KELUARAN/'koperasi.png')
+d=new(10,16); q=ImageDraw.Draw(d); q.rectangle((3,7,6,13),fill=h('fffaf0')); q.rectangle((1,13,8,14),fill=h('8f95a6')); q.polygon([(4,1),(6,4),(5,6),(3,5)],fill=h('ffb84a')); q.point((4,4),fill=h('fff6c0')); outline(d).save(KELUARAN/'lilin.png')
+d=new(16,12); q=ImageDraw.Draw(d); q.rectangle((1,1,14,10),fill=h('f7f1e0')); q.line((1,1,8,6),fill=h('b7ae9f')); q.line((14,1,8,6),fill=h('b7ae9f')); q.rectangle((11,7,13,9),fill=h('c0453a')); outline(d).save(KELUARAN/'surat.png')

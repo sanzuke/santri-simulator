@@ -2,6 +2,8 @@ class_name Lokasi
 extends Node2D
 ## Satu tempat: gambar latar, bagian yang padat, dan pohon.
 
+const BANGKU: Array[Rect2] = [Rect2(24, 98, 37, 15), Rect2(90, 98, 37, 15), Rect2(162, 98, 37, 15), Rect2(228, 98, 37, 15),
+	Rect2(24, 146, 37, 15), Rect2(90, 146, 37, 15), Rect2(162, 146, 37, 15), Rect2(228, 146, 37, 15)]
 const DATA := {
 	"kamar": {
 		"padat": [Rect2(8, 0, 272, 69), Rect2(12, 79, 36, 54), Rect2(12, 139, 36, 54), Rect2(240, 79, 36, 54),
@@ -9,12 +11,18 @@ const DATA := {
 		"pohon": [], "tepi": Color("3f7359")},
 	"halaman": {
 		"padat": [Rect2(16, 0, 176, 97), Rect2(284, 0, 152, 105), Rect2(18, 176, 108, 57), Rect2(128, 214, 17, 21), Rect2(136, 100, 45, 20), Rect2(196, 0, 88, 99), Rect2(454, 0, 134, 101),
-			Rect2(0, 268, 228, 14), Rect2(254, 268, 386, 14), Rect2(598, 0, 42, 320), Rect2(0, 282, 222, 38), Rect2(258, 282, 382, 38)],
+			Rect2(0, 268, 228, 14), Rect2(254, 268, 386, 14), Rect2(598, 0, 42, 320), Rect2(0, 282, 222, 38), Rect2(258, 282, 382, 38), Rect2(314, 254, 40, 12)],
 		"pohon": [Vector2(214, 120), Vector2(140, 176), Vector2(420, 156), Vector2(186, 264), Vector2(296, 262), Vector2(418, 240), Vector2(16, 150), Vector2(444, 122), Vector2(566, 148), Vector2(428, 200)],
 		"tepi": Color("6f9f4f")},
 	"masjid": {
 		"padat": [Rect2(8, 0, 272, 62), Rect2(12, 50, 42, 42), Rect2(178, 34, 18, 30), Rect2(244, 52, 31, 24), Rect2(74, 136, 17, 17), Rect2(202, 136, 17, 17)],
 		"pohon": [], "tepi": Color("3f7359")},
+	"kelas": {
+		"padat": [Rect2(8, 0, 272, 57), Rect2(214, 56, 49, 19)] + BANGKU,
+		"pohon": [], "tepi": Color("4f7d94")},
+	"rumah": {
+		"padat": [Rect2(8, 0, 272, 57), Rect2(200, 16, 51, 51), Rect2(20, 84, 27, 59), Rect2(242, 84, 27, 59)],
+		"pohon": [], "tepi": Color("9c6348")},
 	"dapur": {
 		"padat": [Rect2(8, 0, 272, 57), Rect2(10, 38, 80, 32), Rect2(194, 42, 82, 30)],
 		"pohon": [], "tepi": Color("8f5a3c")},
@@ -64,6 +72,12 @@ static func buat(nama: String, waktu: String) -> Lokasi:
 		l.add_child(pohon)
 	var u := l.ukuran
 	if nama == "halaman":
+		var koperasi := Sprite2D.new()
+		koperasi.texture = load("res://assets/gambar/koperasi.png")
+		koperasi.centered = false
+		koperasi.offset = Vector2(-24, -46)
+		koperasi.position = Vector2(334, 266)
+		l.add_child(koperasi)
 		for r in [Rect2(-8, 0, 12, u.y), Rect2(0, u.y - 4, u.x, 12)]:
 			l._tambah_padat(r, 1)
 	else:

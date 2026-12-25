@@ -1,7 +1,7 @@
 class_name Utama
 extends Node2D
 ## Dunia permainan: lokasi, pemain, kamera, dan tempat yang bisa didatangi.
-## Urutan ceritanya ada di sehari.gd.
+## Urutan ceritanya ada di minggu.gd.
 
 signal didatangi(id: String)
 
@@ -15,6 +15,7 @@ const GESER_DIALOG := 70.0
 var ui := Antarmuka.new()
 var kamera := Camera2D.new()
 var lokasi: Lokasi
+var minggu: Minggu
 var pemain: Tokoh
 var pakaian := "pemain-santai"
 ## Selama benar, pemain tidak bisa berjalan sendiri.
@@ -22,10 +23,14 @@ var sibuk := true
 ## Tempat yang bisa didatangi: {id, di, label, isi}. `isi` adalah kalimat pemain untuk tempat yang bukan tujuan.
 var tempat: Array[Dictionary] = []
 var tujuan := ""
+## Tujuan lain yang sama-sama boleh dipilih selain `tujuan`.
+var tujuan_lain: Array = []
 ## Tulisan tombol aksi selama permainan kecil. Kosong berarti tombol mengikuti tempat terdekat.
 var aksi_khusus := ""
 ## Diisi pengujian: "film" atau "radio". Kosong berarti diacak.
 var paksa_malam := ""
+## Diisi pengujian: hari pertama yang dimainkan.
+var mulai_dari := ""
 var _dekat: Dictionary = {}
 var _tanda := Sprite2D.new()
 var _waktu := 0.0
@@ -46,11 +51,9 @@ func _ready() -> void:
 			uji.set("gaya", a.get_slice("=", 1))
 			uji.set("utama", self)
 			add_child(uji)
-	var cerita := Sehari.new(self)
+	minggu = Minggu.new(self)
 	while is_inside_tree():
-		Keadaan.mulai_ulang()
-		pakaian = "pemain-santai"
-		await cerita.mulai()
+		await minggu.mulai()
 
 
 ## Pindah lokasi di balik tirai yang sudah tertutup.
@@ -60,6 +63,7 @@ func pasang_lokasi(nama: String, waktu: String, di: Vector2) -> void:
 		lokasi.queue_free()
 	tempat.clear()
 	tujuan = ""
+	tujuan_lain = []
 	lokasi = Lokasi.buat(nama, waktu)
 	add_child(lokasi)
 	Suara.atur_waktu(waktu, nama)
@@ -89,17 +93,35 @@ func tambah_tempat(id: String, di: Vector2, label: String, isi := "") -> void:
 
 ## Memberi tugas dan menunggu sampai pemain menekan tombol di tempatnya.
 func datangi(id: String, tugas: String) -> void:
-	tujuan = id
+	await datangi_salah_satu([id], tugas)
+
+
+## Pemain bebas memilih salah satu tempat. Mengembalikan id tempat yang dipilih.
+func datangi_salah_satu(id: Array, tugas: String) -> String:
+	tujuan_lain = id.duplicate()
+	tujuan = tujuan_lain.pop_at(ui.pemilih.call(tugas, id) if id.size() > 1 and not ui.pemilih.is_null() else 0)
+	for lain in tujuan_lain:
+		_beri_tanda(lain)
 	ui.atur_tugas(tugas)
 	sibuk = false
-	while true:
-		if await didatangi == id:
-			break
+	var hasil: String = await didatangi
 	sibuk = true
 	tujuan = ""
+	tujuan_lain = []
+	for t in get_tree().get_nodes_in_group("tanda-lain"):
+		t.queue_free()
 	pemain.diam()
 	ui.atur_tugas("")
 	ui.atur_aksi("")
+	return hasil
+
+
+func _beri_tanda(id: String) -> void:
+	var t := _tanda.duplicate() as Sprite2D
+	t.add_to_group("tanda-lain")
+	t.position = letak(id) + Vector2(0, -46)
+	t.show()
+	lokasi.add_child(t)
 
 
 func jeda(detik: float) -> void:
@@ -107,8 +129,12 @@ func jeda(detik: float) -> void:
 
 
 func letak_tujuan() -> Vector2:
+	return letak(tujuan)
+
+
+func letak(id: String) -> Vector2:
 	for t in tempat:
-		if t.id == tujuan:
+		if t.id == id:
 			return t.di
 	return Vector2.INF
 
@@ -136,8 +162,8 @@ func _process(delta: float) -> void:
 	if not sibuk and pemain:
 		var paling := 26.0
 		for t in tempat:
-			var jarak: float = pemain.position.distance_to(t.di) - (6.0 if t.id == tujuan else 0.0)
-			if (t.id == tujuan or t.isi != "") and jarak < paling:
+			var jarak: float = pemain.position.distance_to(t.di) - (6.0 if _dituju(t.id) else 0.0)
+			if (_dituju(t.id) or t.isi != "") and jarak < paling:
 				paling = jarak
 				_dekat = t
 		ui.atur_aksi(aksi_khusus if aksi_khusus != "" else _dekat.get("label", ""))
@@ -147,10 +173,14 @@ func _process(delta: float) -> void:
 		_tanda.position = (di + Vector2(0, (-20 if tujuan == "pintu" else -46) + roundf(sin(_waktu * 5.0) * 2.0))).round()
 
 
+func _dituju(id: String) -> bool:
+	return id == tujuan or id in tujuan_lain
+
+
 func _tekan_aksi() -> void:
 	if sibuk or _dekat.is_empty():
 		return
-	if _dekat.id == tujuan:
+	if _dituju(_dekat.id):
 		didatangi.emit(_dekat.id)
 		return
 	sibuk = true

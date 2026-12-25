@@ -1,12 +1,15 @@
 extends Node
-## Memainkan satu hari tanpa orang, untuk memastikan ceritanya bisa ditamatkan.
+## Memainkan satu minggu tanpa orang, untuk memastikan ceritanya bisa ditamatkan.
 ## godot --path . -- --otomatis=baik    (selalu pilihan pertama: film, bola, ke kota)
 ## godot --path . -- --otomatis=nakal   (selalu pilihan terakhir: radio, basket, TV di teras; antre sambil melamun, sengaja ketahuan)
+## --pulang memilih pulang ke rumah pada Kamis sore. --dari=Senin dan --sampai=Rabu memainkan sebagian minggu.
 ## Tambahkan --foto=/folder untuk menyimpan tangkapan layar.
 
 var gaya := "baik"
 var utama: Utama
 var foto := ""
+var sampai := "Jumat"
+var pulang := false
 var _nomor := 0
 var _terakhir := ""
 var _diam := 0.0
@@ -20,9 +23,20 @@ func _ready() -> void:
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--foto="):
 			foto = a.get_slice("=", 1)
+		elif a.begins_with("--dari="):
+			utama.mulai_dari = a.get_slice("=", 1)
+		elif a.begins_with("--sampai="):
+			sampai = a.get_slice("=", 1)
+		elif a == "--pulang":
+			pulang = true
+	Keadaan.berkas = "user://uji-%d.json" % OS.get_process_id()
+	await utama.ready
+	utama.minggu.hari_selesai.connect(_hari_selesai)
 
 
 func _pilih(isi: String, pilihan: Array) -> int:
+	if "Pulang ke rumah." in pilihan:
+		return 1 if pulang else 0
 	if pilihan.is_empty():
 		return 0 if gaya == "baik" else 1
 	print("  %s [%s] %s" % [Keadaan.jam(), isi, pilihan[0 if gaya == "baik" else -1]])
@@ -37,14 +51,24 @@ func _process(_d: float) -> void:
 		_nomor += 1
 		await RenderingServer.frame_post_draw
 		get_viewport().get_texture().get_image().save_png("%s/%03d.png" % [foto, _nomor])
-	if u.ui.akar.get_child_count() > 0 and not Keadaan.catatan.is_empty() and Keadaan.catatan[-1].begins_with("Tenaga"):
-		print("TAMAT gaya=%s\n- %s" % [gaya, "\n- ".join(Keadaan.catatan)])
-		set_process(false)
-		await get_tree().create_timer(0.25).timeout
-		if foto != "":
-			await RenderingServer.frame_post_draw
-			get_viewport().get_texture().get_image().save_png("%s/tamat.png" % foto)
-		get_tree().quit(0)
+
+
+## Simpanan harus bisa dibaca lagi dengan isi yang sama.
+func _hari_selesai(hari: String) -> void:
+	var catatan := Keadaan.kenangan.duplicate()
+	Keadaan.simpan()
+	var sebelum := JSON.stringify(Keadaan.ke_kamus())
+	Keadaan.pasang(Keadaan.baca_simpanan())
+	if JSON.stringify(Keadaan.ke_kamus()) != sebelum:
+		printerr("GAGAL: simpanan tidak sama setelah dibaca lagi")
+		get_tree().quit(1)
+		return
+	print("SELESAI %s: %s, uang %d, persediaan %d" % [hari, Keadaan.ukuran, Keadaan.uang, Keadaan.persediaan])
+	if hari != sampai:
+		return
+	print("TAMAT gaya=%s\n- %s" % [gaya, "\n- ".join(catatan)])
+	Keadaan.hapus_simpanan()
+	get_tree().quit(0)
 
 
 func _physics_process(delta: float) -> void:

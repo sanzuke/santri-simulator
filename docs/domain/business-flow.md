@@ -3,7 +3,7 @@
 > Dokumen *living*: selalu mencerminkan kondisi sekarang. Edit di tempat, jangan
 > bikin versi baru. Riwayatnya ada di `git log -p docs/domain/business-flow.md`.
 
-**Terakhir diverifikasi:** 2026-12-26, dengan prototipe satu hari
+**Terakhir diverifikasi:** 2026-12-26, dengan prototipe satu minggu
 
 ## Ringkasan
 
@@ -49,19 +49,40 @@ Permainan kecil yang muncul dua kali sehari, pagi dan sore. Waktu antre memotong
 
 Melapor kepada ustadz atau ketua ruangan tetap bisa dipilih, tetapi teman sekamar menganggapnya tidak lumrah. Masalah biasanya selesai di antara mereka sendiri karena kebersamaan.
 
-## Prototipe satu hari
+## Prototipe satu minggu
 
-Malam Jumat sampai Jumat malam, sekitar 8 menit, untuk menguji apakah iramanya menyenangkan.
+Sabtu sebelum Subuh sampai Jumat malam, untuk menguji apakah iramanya menyenangkan. Game disimpan di awal setiap kegiatan. Satu hari ditutup dengan catatan harian, dan minggunya ditutup dengan catatan mingguan.
 
-1. Malam Jumat, diacak: ada film di TV teras, atau tidak ada film dan mendengarkan radio di kamar. Begadang menurunkan tenaga dan membuat bangun 4 menit lebih lambat.
-2. Bangun: langsung atau menunda. Menunda memajukan jam 9 menit.
-3. Antre kamar mandi. Setiap orang di depan memakan 6 menit. Selesai lewat 04.40 berarti terlambat Subuh.
-4. Subuh berjamaah. Yang terlambat push-up 20 kali, lalu semua belajar tiga kosakata Arab.
-5. Sarapan bertiga di dapur. Pemain bisa mengantar makanan untuk teman yang demam di kamar.
-6. Bersih-bersih kamar, lalu main bola (40 detik) atau basket (5 lemparan).
-7. Ke kota atau menonton TV di teras. Keduanya berujung di gerbang lewat 17.00: terlambat sendiri, atau menjemput teman yang terlambat.
-8. Menyelinap dari sorot senter ustadz. Ketahuan berarti push-up bersama.
-9. Malam: teman yang rindu rumah, lalu catatan hari itu.
+**Setiap hari sekolah (Sabtu sampai Kamis):**
+1. Bangun: langsung atau menunda. Menunda memajukan jam 9 menit, begadang semalam 4 menit.
+2. Antre kamar mandi. Setiap orang di depan memakan 6 menit. Selesai lewat 04.40 berarti terlambat Subuh.
+3. Subuh berjamaah. Yang terlambat push-up 20 kali, lalu semua belajar tiga kosakata Arab.
+4. Pelajaran pertama, tiga pertanyaan. Kalau tenaga di bawah 50, pemain harus menahan kantuk dulu. Tertidur berarti kehilangan satu pertanyaan.
+5. Istirahat: koperasi, mengobrol di teras, atau membaca di masjid.
+6. Siang bebas: tidur, mengerjakan tugas, atau main bola dan basket.
+7. Senin dan Rabu: antre mandi sore.
+8. Satu kejadian malam, lalu tidur atau mengobrol sampai larut. Begadang membuat tenaga pulih lebih sedikit.
+
+**Kejadian:**
+
+| Hari | Kejadian | Akibatnya |
+|---|---|---|
+| Sabtu | Baiat di lapangan; menulis surat ke rumah | Isi surat menentukan balasan hari Rabu |
+| Ahad | Suara dari sawah, ternyata pencari belut | |
+| Senin | Mati lampu, satu lilin untuk berempat | |
+| Selasa | Asep belum siap ulangan | Kalau diajari, ia tidak meminta contekan hari Rabu |
+| Rabu | Ulangan; balasan surat Ibu; Ujang meriang | Jaket yang dipinjamkan disebut lagi hari Jumat |
+| Kamis | Pulang ke rumah atau tetap di pondok | Menentukan isi hari Jumat |
+
+**Kalau tetap di pondok:** malam Jumat diacak antara film di TV teras atau cerita horor di radio. Jumat berisi sarapan bertiga di dapur, mengantar makanan untuk Ujang, bersih-bersih, bola atau basket, ke kota atau TV di teras, lalu menyelinap dari sidak karena ada yang pulang lewat 17.00.
+
+**Kalau pulang:** bercerita kepada Ibu, lalu kembali Jumat sebelum 17.00 membawa makanan. Pemain bisa membaginya di dapur atau menyembunyikannya di lemari. Pilihan kedua disimpan untuk kejadian lemari nanti.
+
+Keduanya berakhir dengan Andi yang rindu rumah pada Jumat malam.
+
+**Persediaan** sampo dan pasta gigi berkurang saat dibagi dan setiap antre sore. Saat habis, Andi membantu kalau pemain pernah berbagi.
+
+**Belum ditentukan:** teks janji Baiat. Game hanya menceritakan bahwa janji dibaca bersama.
 
 ## Kejadian versi pertama
 

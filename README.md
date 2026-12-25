@@ -2,7 +2,7 @@
 
 Game simulasi kehidupan santri di pondok pesantren modern pada akhir 1990-an. Pixel art 2D, gratis, untuk Android.
 
-**Status:** prototipe satu hari, dari malam Jumat sampai Jumat malam. Belum ada suara.
+**Status:** prototipe satu minggu pertama di pondok, dari Sabtu sampai Jumat malam.
 
 ## Memainkan
 

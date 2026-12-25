@@ -17,12 +17,16 @@ func _tempat(urutan: int) -> Vector2:
 	return Vector2(144, 94 + urutan * 24)
 
 
-func mainkan() -> void:
-	depan = [u.tambah("ketua-santai", _tempat(0), Vector2.UP), u.tambah("rizal", _tempat(1), Vector2.UP), u.tambah("pemain", _tempat(2), Vector2.UP)]
-	var andi := u.tambah("andi", _tempat(4), Vector2.UP)
-	await u.pemain.jalan_ke(_tempat(3))
+## `kejadian` berisi "minta" (Andi meminta sesuatu) atau "salip" (Asep mau menyalip), satu untuk setiap giliran.
+func mainkan(kejadian: Array, orang := 3, minta := "sampo") -> void:
+	for i in orang:
+		depan.append(u.tambah(["ketua-santai", "rizal", "pemain"][i], _tempat(i), Vector2.UP))
+	var andi := u.tambah("andi", _tempat(orang + 1), Vector2.UP)
+	await u.pemain.jalan_ke(_tempat(orang))
 	u.pemain.hadap(PINTU)
-	await u.ui.bicara("", "", "", "Kalau antrean bergerak, tekan Maju. Kalau melamun, ada yang menyelip.")
+	if not Keadaan.tanda.has("tahu_antre"):
+		Keadaan.tanda["tahu_antre"] = true
+		await u.ui.bicara("", "", "", "Kalau antrean bergerak, tekan Maju. Kalau melamun, ada yang menyelip.")
 	var putaran := 0
 	var diselip := false
 	while not depan.is_empty():
@@ -44,11 +48,14 @@ func mainkan() -> void:
 		u.pemain.hadap(PINTU)
 		andi.jalan_ke(_tempat(depan.size() + 1), 90.0)
 		putaran += 1
-		if putaran == 1:
-			await _minta_sampo()
-		elif putaran == 2:
-			await _mau_menyalip(andi)
+		match kejadian[putaran - 1] if putaran <= kejadian.size() else "":
+			"minta":
+				await _minta(minta)
+			"salip":
+				await _mau_menyalip(andi)
 	u.ui.atur_tugas("")
+	if Keadaan.persediaan <= 0:
+		await _persediaan_habis()
 	await u.pemain.jalan_ke(PINTU, 80.0)
 	Keadaan.tambah_menit(5)
 
@@ -66,17 +73,32 @@ func _diselip() -> void:
 	await u.ui.bicara("asep", "senyum", "Asep", "Melamun, ya? Aku duluan!")
 
 
-func _minta_sampo() -> void:
-	var p := await u.ui.pilih("andi", "kaget", "Andi", "Sampoku habis. Boleh minta sedikit?", ["Boleh, pakai saja.", "Bilang tidak punya."])
+## Teman yang pernah dibantu akan membalas. Kalau tidak pernah berbagi, tidak ada yang menawarkan.
+func _persediaan_habis() -> void:
+	if Keadaan.tanda.get("berbagi", 0) > 0:
+		Keadaan.ubah("hati", 5)
+		Keadaan.catat("Persediaanmu habis, dan Andi gantian berbagi denganmu.", true)
+		await u.ui.bicara("andi", "senyum", "Andi", "Punyamu habis, ya? Pakai punyaku saja. Kemarin kamu juga berbagi.")
+	else:
+		Keadaan.ubah("hati", -4)
+		Keadaan.catat("Persediaanmu habis, dan tidak ada yang menawarkan bantuan.")
+		await u.ui.bicara("pemain-santai", "sedih", "Kamu", "Sampo dan pasta gigiku habis. Aku harus beli lagi di koperasi.")
+
+
+func _minta(benda: String) -> void:
+	if Keadaan.persediaan <= 0:
+		return
+	var p := await u.ui.pilih("andi", "kaget", "Andi", "%sku habis. Boleh minta sedikit?" % (benda.left(1).to_upper() + benda.substr(1)), ["Boleh, pakai saja.", "Bilang tidak punya."])
 	if p == 0:
 		Keadaan.persediaan -= 1
+		Keadaan.tanda["berbagi"] = Keadaan.tanda.get("berbagi", 0) + 1
 		Keadaan.ubah("hati", 4)
 		Keadaan.ubah("kepercayaan", 5)
-		Keadaan.catat("Kamu berbagi sampo dengan Andi.")
+		Keadaan.catat("Kamu berbagi %s dengan Andi." % benda)
 		await u.ui.bicara("andi", "senyum", "Andi", "Makasih! Nanti kalau punyamu habis, gantian.")
 	else:
 		Keadaan.ubah("kepercayaan", -5)
-		Keadaan.catat("Kamu bilang tidak punya sampo, padahal ada di gayungmu.")
+		Keadaan.catat("Kamu bilang tidak punya %s, padahal ada di gayungmu." % benda)
 		await u.ui.bicara("andi", "tegas", "Andi", "Lho, itu di gayungmu apa?")
 
 
@@ -91,7 +113,7 @@ func _mau_menyalip(andi: Tokoh) -> void:
 		0:
 			Keadaan.ubah("kepercayaan", 3)
 			Keadaan.catat("Kamu menegur Asep yang mau menyalip.")
-			await u.ui.bicara("asep", "kaget", "Asep", "Iya, iya. Galak amat pagi-pagi.")
+			await u.ui.bicara("asep", "kaget", "Asep", "Iya, iya. Galak amat.")
 			await asep.jalan_ke(andi.position + Vector2(24, 0), 90.0)
 		1:
 			Keadaan.ubah("hati", -3)

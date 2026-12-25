@@ -6,6 +6,11 @@ Versi: [Semantic Versioning](https://semver.org/lang/id/)
 ## [Unreleased]
 
 ### Added
+- Satu minggu utuh dari Sabtu sampai Jumat malam: Baiat, sekolah dengan pelajaran dan kosakata berbeda tiap hari, istirahat, siang bebas, antre mandi sore, dan satu kejadian setiap malam.
+- Kamis sore pemain bisa pulang ke rumah atau tetap di pondok.
+- Simpan otomatis di awal setiap kegiatan, layar judul, dan tombol lanjutkan.
+- Koperasi untuk membeli sampo dan pasta gigi. Teman yang pernah dibantu akan membalas saat persediaan habis.
+- Mengantuk di kelas kalau tenaga terlalu rendah, serta catatan harian dan mingguan.
 - Musik untuk pagi dan sore, suara sawah untuk malam dan Subuh, serta tombol mati suara yang diingat game.
 - Versi Android (APK uji) dengan ikon, layar penuh, dan pertanyaan sebelum keluar saat tombol kembali ditekan.
 - Prototipe di Godot dari malam Jumat sampai Jumat malam: film di teras atau cerita horor di radio, antre kamar mandi, Subuh dan push-up, kosakata Arab, sarapan di dapur, mengantar makanan untuk teman yang sakit, bersih-bersih, bola atau basket, ke kota atau TV di teras, sidak, dan malam.

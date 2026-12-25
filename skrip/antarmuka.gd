@@ -25,6 +25,7 @@ var _arab: Font = load("res://assets/huruf/amiri-arabic-400-normal.woff2")
 var _jari := -1
 var _tanya_keluar: ColorRect
 var _pusat := Vector2.ZERO
+var _status := PanelContainer.new()
 
 @onready var akar := Control.new()
 @onready var jam := Label.new()
@@ -105,7 +106,7 @@ func _notification(apa: int) -> void:
 	v.add_theme_constant_override("separation", 6)
 	k.add_child(v)
 	var l := Label.new()
-	l.text = "Keluar dari permainan? Hari ini belum tersimpan."
+	l.text = "Keluar dari permainan? Nanti lanjut dari awal kegiatan ini."
 	v.add_child(l)
 	for isi in [["Lanjut bermain", _tutup_tanya_keluar], ["Keluar", get_tree().quit]]:
 		var b := Button.new()
@@ -143,7 +144,7 @@ func _pasang(c: Control, preset: Control.LayoutPreset, geser := Rect2()) -> void
 
 
 func _susun_status() -> void:
-	var kiri := PanelContainer.new()
+	var kiri := _status
 	kiri.add_theme_stylebox_override("panel", _kotak(KERTAS, 4))
 	kiri.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_pasang(kiri, Control.PRESET_TOP_LEFT, Rect2(6, 6, 0, 0))
@@ -406,7 +407,7 @@ func ketuk_cepat(tulisan: String, detik: float) -> bool:
 	return hasil[0]
 
 
-func ringkasan(baris: Array[String]) -> void:
+func ringkasan(judul: String, baris: Array[String], lanjutnya: String) -> void:
 	lepas_joystick()
 	atur_tugas("")
 	var k := PanelContainer.new()
@@ -419,18 +420,28 @@ func ringkasan(baris: Array[String]) -> void:
 	v.add_theme_constant_override("separation", 0)
 	k.add_child(v)
 	var j := Label.new()
-	j.text = "Catatan hari ini"
+	j.text = judul
 	j.add_theme_font_override("font", _judul)
 	j.add_theme_font_size_override("font_size", 16)
 	v.add_child(j)
+	var gulung := ScrollContainer.new()
+	gulung.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	var isi := VBoxContainer.new()
+	isi.add_theme_constant_override("separation", 0)
+	isi.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	gulung.add_child(isi)
+	v.add_child(gulung)
 	for b in baris:
 		var l := Label.new()
 		l.text = b
 		l.add_theme_font_size_override("font_size", 10)
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		v.add_child(l)
+		isi.add_child(l)
+	# Tinggi label baru diketahui setelah satu putaran tata letak.
+	await get_tree().process_frame
+	gulung.custom_minimum_size.y = minf(isi.get_combined_minimum_size().y, 178)
 	var t := Button.new()
-	t.text = "Ulangi hari ini"
+	t.text = lanjutnya
 	t.custom_minimum_size.y = 26
 	v.add_child(t)
 	if pemilih.is_null():
@@ -438,6 +449,51 @@ func ringkasan(baris: Array[String]) -> void:
 	else:
 		await get_tree().create_timer(0.4).timeout
 	k.queue_free()
+
+
+## Layar judul. `simpanan` adalah keterangan simpanan terakhir, kosong kalau belum ada.
+## Mengembalikan benar kalau pemain melanjutkan simpanannya.
+func layar_judul(simpanan: String) -> bool:
+	var v := VBoxContainer.new()
+	v.custom_minimum_size.x = 200
+	v.add_theme_constant_override("separation", 6)
+	v.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	v.grow_vertical = Control.GROW_DIRECTION_BOTH
+	_pasang(v, Control.PRESET_CENTER)
+	var j := Label.new()
+	j.text = "Santri Simulator"
+	j.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	j.add_theme_font_override("font", _judul)
+	j.add_theme_font_size_override("font_size", 34)
+	j.add_theme_color_override("font_color", KERTAS)
+	j.add_theme_color_override("font_outline_color", TINTA)
+	j.add_theme_constant_override("outline_size", 8)
+	v.add_child(j)
+	var pilihan := ["Mulai minggu baru"]
+	if simpanan != "":
+		pilihan.push_front("Lanjutkan: " + simpanan)
+	for i in pilihan.size():
+		var b := Button.new()
+		b.text = pilihan[i]
+		b.custom_minimum_size.y = 34
+		b.focus_mode = Control.FOCUS_NONE
+		b.pressed.connect(func(): dipilih.emit(i))
+		v.add_child(b)
+	var lanjutkan := false
+	while true:
+		lanjutkan = await dipilih == 0 and simpanan != ""
+		if lanjutkan or simpanan == "":
+			break
+		v.hide()
+		if await pilih("", "", "", "Mulai dari awal? Simpanan yang lama akan hilang.", ["Tidak jadi.", "Ya, mulai dari awal."]) == 1:
+			break
+		v.show()
+	v.queue_free()
+	return lanjutkan
+
+
+func tampilkan_status(tampil: bool) -> void:
+	_status.visible = tampil
 
 
 func lepas_joystick() -> void:
