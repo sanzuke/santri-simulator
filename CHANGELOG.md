@@ -8,3 +8,4 @@ Versi: [Semantic Versioning](https://semver.org/lang/id/)
 ### Added
 - Uji gaya gambar: satu kamar, dua tokoh, serta suasana pagi, sore, dan malam.
 - Dokumentasi awal: alur permainan, istilah, dan tiga keputusan teknis.
+- Rencana permainan kecil antre kamar mandi, termasuk yang menyalip dan yang meminta sampo.

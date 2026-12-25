@@ -13,11 +13,12 @@ Pemain menjalani hari-hari santri dari lulus SD sampai kuliah. Versi pertama han
 
 | Waktu | Kegiatan |
 |---|---|
+| Sebelum Subuh | Bangun, antre kamar mandi |
 | Subuh | Shalat berjamaah, lalu mengaji |
 | 06.00–06.30 | Sarapan |
 | 07.00–12.00 | Sekolah, istirahat 09.00–10.00, ditutup Zuhur berjamaah |
 | 13.00–16.00 | Makan siang, bebas |
-| 16.00 | Asar berjamaah, bebas |
+| 16.00 | Asar berjamaah, bebas, antre kamar mandi |
 | 17.00 | Makan sore |
 | Magrib–Isya | Shalat berjamaah, belajar atau membaca Al-Qur'an |
 | Setelah Isya | Bebas, umumnya tidur sekitar 21.00 |
@@ -27,6 +28,22 @@ Pemain menjalani hari-hari santri dari lulus SD sampai kuliah. Versi pertama han
 ## Ukuran pemain
 
 Tenaga, hati, ilmu, kepercayaan, dan uang saku.
+
+## Antre kamar mandi
+
+Permainan kecil yang muncul dua kali sehari, pagi dan sore. Waktu antre memotong waktu kegiatan berikutnya.
+
+- **Ada yang menyalip:** pemain bisa menegur, membiarkan, atau ikut menyalip. Ikut menyalip lebih cepat, tetapi menurunkan kepercayaan teman.
+- **Ada yang meminta sampo atau pasta gigi:** pemain bisa berbagi atau menolak. Berbagi menghabiskan persediaan, yang harus dibeli lagi dengan uang saku. Teman yang pernah dibantu akan membalas saat persediaan pemain habis.
+
+## Kejadian mie instan di lemari
+
+1. Seorang teman dimintai mie instan dan mengaku tidak punya, padahal di lemarinya ada banyak.
+2. Teman-teman mengetahuinya, lalu lemarinya dibobol. Pemain bisa ikut, menolak, atau memperingatkannya.
+3. Teman itu menangis. Ia tidak sakit hati, tetapi menjadikannya teguran untuk mulai berbagi.
+4. Kejadian ditutup dengan makan mie bersama.
+
+Melapor kepada ustadz atau ketua ruangan tetap bisa dipilih, tetapi teman sekamar menganggapnya tidak lumrah. Masalah biasanya selesai di antara mereka sendiri karena kebersamaan.
 
 ## Kejadian versi pertama
 
@@ -40,7 +57,7 @@ Tenaga, hati, ilmu, kepercayaan, dan uang saku.
 8. Ke kota dan hampir terlambat kembali
 9. Kucing-kucingan saat sidak
 10. Kiriman uang berkurang saat krisis moneter
-11. Lemari santri yang dianggap pelit dibobol
+11. Mie instan di lemari: teman yang mengaku tidak punya, lemarinya dibobol
 12. Tutup panci menjadi piring untuk berlima
 13. Bercerita kepada ustadz pembimbing asrama
 14. Ujian dan pulang liburan
@@ -48,6 +65,7 @@ Tenaga, hati, ilmu, kepercayaan, dan uang saku.
 **Aturan yang tidak terbaca dari kode:**
 - Gagal tidak pernah menamatkan permainan, tetapi membuka cerita yang berbeda.
 - Sifat awal santri menentukan seberapa cepat hati turun selama dua minggu pertama. Menangis tidak dianggap kelemahan.
+- Pemain yang selalu menolak berbagi mulai dianggap pelit. Akibatnya bisa berlanjut ke kejadian lemari.
 - Kejadian lemari memperlihatkan akibat, bukan cara membobolnya.
 
 ## Alur yang sengaja TIDAK didukung
