@@ -7,6 +7,7 @@ run/main_scene="res://utama.tscn"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 boot_splash/bg_color=Color(0.11, 0.23, 0.18, 1)
 boot_splash/show_image=false
+config/quit_on_go_back=false
 config/icon="res://assets/gambar/ikon.png"
 
 [autoload]
@@ -20,6 +21,7 @@ window/size/window_height_override=720
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 window/handheld/orientation=4
+window/energy_saving/keep_screen_on=true
 
 [input_devices]
 pointing/emulate_touch_from_mouse=false

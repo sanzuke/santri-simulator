@@ -23,6 +23,7 @@ var _judul: Font = load("res://assets/huruf/baloo-2-latin-700-normal.woff2")
 var _tebal: Font = TEBAL
 var _arab: Font = load("res://assets/huruf/amiri-arabic-400-normal.woff2")
 var _jari := -1
+var _tanya_keluar: ColorRect
 var _pusat := Vector2.ZERO
 
 @onready var akar := Control.new()
@@ -60,8 +61,65 @@ func _ready() -> void:
 	_susun_tombol()
 	_susun_dialog()
 	_susun_tirai()
+	get_viewport().size_changed.connect(_hindari_lubang_kamera)
+	_hindari_lubang_kamera()
 	Keadaan.berubah.connect(_perbarui)
 	_perbarui()
+
+
+## Menggeser tampilan supaya tidak tertutup lubang kamera dan sudut layar ponsel.
+func _hindari_lubang_kamera() -> void:
+	if not OS.has_feature("mobile") or OS.has_feature("web"):
+		return
+	var layar := Vector2(DisplayServer.window_get_size())
+	var aman := DisplayServer.get_display_safe_area()
+	if layar.x <= 0.0 or aman.size.x <= 0:
+		return
+	var skala := get_viewport().get_visible_rect().size / layar
+	akar.offset_left = maxf(0.0, aman.position.x) * skala.x
+	akar.offset_right = -maxf(0.0, layar.x - aman.end.x) * skala.x
+	tirai.offset_left = -akar.offset_left
+	tirai.offset_right = -akar.offset_right
+
+
+## Tombol kembali di ponsel: bertanya dulu supaya hari yang sedang dimainkan tidak hilang.
+func _notification(apa: int) -> void:
+	if apa != NOTIFICATION_WM_GO_BACK_REQUEST:
+		return
+	if _tanya_keluar:
+		_tutup_tanya_keluar()
+		return
+	lepas_joystick()
+	_tanya_keluar = ColorRect.new()
+	_tanya_keluar.color = Color(TINTA, 0.6)
+	_tanya_keluar.process_mode = Node.PROCESS_MODE_ALWAYS
+	_pasang(_tanya_keluar, Control.PRESET_FULL_RECT, Rect2(-akar.offset_left, 0, akar.offset_left - akar.offset_right, 0))
+	var k := PanelContainer.new()
+	k.add_theme_stylebox_override("panel", _kotak(KERTAS, 10))
+	var tengah := CenterContainer.new()
+	_tanya_keluar.add_child(tengah)
+	tengah.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	tengah.add_child(k)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 6)
+	k.add_child(v)
+	var l := Label.new()
+	l.text = "Keluar dari permainan? Hari ini belum tersimpan."
+	v.add_child(l)
+	for isi in [["Lanjut bermain", _tutup_tanya_keluar], ["Keluar", get_tree().quit]]:
+		var b := Button.new()
+		b.text = isi[0]
+		b.custom_minimum_size.y = 30
+		b.focus_mode = Control.FOCUS_NONE
+		b.pressed.connect(isi[1])
+		v.add_child(b)
+	get_tree().paused = true
+
+
+func _tutup_tanya_keluar() -> void:
+	get_tree().paused = false
+	_tanya_keluar.queue_free()
+	_tanya_keluar = null
 
 
 func _kotak(warna: Color, tepi := 6) -> StyleBoxFlat:
@@ -366,6 +424,15 @@ func lepas_joystick() -> void:
 	_jari = -1
 	joystick = Vector2.ZERO
 	lingkar.hide()
+
+
+## Godot hanya meneruskan jari pertama ke tombol. Jari berikutnya diperiksa di sini,
+## supaya tombol aksi bisa ditekan sambil memegang joystick.
+func _input(e: InputEvent) -> void:
+	if e is InputEventScreenTouch and e.pressed and _jari != -1 and e.index != _jari \
+			and tombol.visible and tombol.get_global_rect().has_point(e.position):
+		get_viewport().set_input_as_handled()
+		aksi.emit()
 
 
 func _unhandled_input(e: InputEvent) -> void:
