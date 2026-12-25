@@ -36,6 +36,15 @@ Permainan kecil yang muncul dua kali sehari, pagi dan sore. Waktu antre memotong
 - **Ada yang menyalip:** pemain bisa menegur, membiarkan, atau ikut menyalip. Ikut menyalip lebih cepat, tetapi menurunkan kepercayaan teman.
 - **Ada yang meminta sampo atau pasta gigi:** pemain bisa berbagi atau menolak. Berbagi menghabiskan persediaan, yang harus dibeli lagi dengan uang saku. Teman yang pernah dibantu akan membalas saat persediaan pemain habis.
 
+## Kejadian mie instan di lemari
+
+1. Seorang teman dimintai mie instan dan mengaku tidak punya, padahal di lemarinya ada banyak.
+2. Teman-teman mengetahuinya, lalu lemarinya dibobol. Pemain bisa ikut, menolak, atau memperingatkannya.
+3. Teman itu menangis. Ia tidak sakit hati, tetapi menjadikannya teguran untuk mulai berbagi.
+4. Kejadian ditutup dengan makan mie bersama.
+
+Melapor kepada ustadz atau ketua ruangan tetap bisa dipilih, tetapi teman sekamar menganggapnya tidak lumrah. Masalah biasanya selesai di antara mereka sendiri karena kebersamaan.
+
 ## Kejadian versi pertama
 
 1. Diantar orang tua ke pondok
@@ -48,7 +57,7 @@ Permainan kecil yang muncul dua kali sehari, pagi dan sore. Waktu antre memotong
 8. Ke kota dan hampir terlambat kembali
 9. Kucing-kucingan saat sidak
 10. Kiriman uang berkurang saat krisis moneter
-11. Lemari santri yang dianggap pelit dibobol
+11. Mie instan di lemari: teman yang mengaku tidak punya, lemarinya dibobol
 12. Tutup panci menjadi piring untuk berlima
 13. Bercerita kepada ustadz pembimbing asrama
 14. Ujian dan pulang liburan
