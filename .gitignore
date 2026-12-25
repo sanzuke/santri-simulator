@@ -1,0 +1,13 @@
+# Godot
+.godot/
+/android/
+*.translation
+export_credentials.cfg
+
+# Rilis dan kunci
+/build/
+*.keystore
+*.jks
+
+# Python
+__pycache__/

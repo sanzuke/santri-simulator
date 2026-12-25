@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Uji gaya Santri Simulator</title>
+<meta name="claude:search" content="Halaman uji gaya gambar game Santri Simulator: satu kamar pondok dalam pixel art yang bisa dijelajahi dengan tokoh santri, lengkap dengan suasana pagi, sore, dan malam. Berisi juga gerak tokoh, potret ekspresi, dan palet warna. Mirip demo game RPG tampak atas.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700&family=Pixelify+Sans:wght@500;600&display=swap">
+<style>
+:root{color-scheme:dark;--wall:#3f7359;--deep:#1c3a2e;--mint:#b9dcc0;--ink:#f7f1e0;--clay:#c9825c;--gold:#e8c65a;--line:#2b1e2a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--deep);color:var(--ink);font:500 16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,button,.name{font-family:"Pixelify Sans",Nunito,sans-serif;font-weight:600}
+header,main>section{max-width:1240px;margin:auto;padding:16px}
+header{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.05;margin:0}
+h2{font-size:clamp(24px,4vw,34px);line-height:1.1;margin:0 0 12px}h3{font-size:20px;margin:0 0 4px}
+p{margin:0 0 12px;max-width:66ch}
+button{font-size:17px;min-height:44px;padding:0 16px;border:2px solid var(--line);background:var(--mint);color:#1c2b24;cursor:pointer}
+button:focus-visible,canvas:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.times{display:flex}.times button+button{border-left:0}.times [aria-pressed=true]{background:var(--gold)}
+#stage{position:relative;background:var(--wall);border-block:4px solid var(--line);height:clamp(400px,72svh,760px)}
+canvas{display:block;image-rendering:pixelated}
+#view{width:100%;height:100%;touch-action:none}
+#act{position:absolute;right:16px;bottom:16px;min-width:92px;height:56px;background:var(--gold)}
+#act:disabled{opacity:.45;cursor:default}
+#stick{position:absolute;width:96px;height:96px;margin:-48px;border:3px solid #f7f1e0aa;background:#2b1e2a55;border-radius:50%;pointer-events:none;display:none}
+#stick i{position:absolute;left:28px;top:28px;width:34px;height:34px;background:var(--ink);border-radius:50%}
+#talk{position:absolute;inset:auto 12px 12px;max-width:760px;margin:auto;display:none;gap:14px;align-items:center;background:var(--ink);color:#2b1e2a;border:4px solid var(--line);padding:10px 14px;text-align:left;cursor:pointer;width:calc(100% - 24px);font:500 17px/1.4 Nunito,sans-serif;z-index:2}
+#talk canvas{flex:none;width:96px;height:96px;background:var(--clay)}#talk b{display:block;font:600 19px "Pixelify Sans",sans-serif;color:#8c2f3d}#talk small{font-size:14px;color:#5a4a45}
+.band{background:var(--clay);color:#2b1e2a}.cast{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:32px}
+.walk{display:flex;gap:4px;flex-wrap:wrap;margin:12px 0}.walk canvas{width:72px;height:108px}
+.faces{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;text-align:center;font-size:15px}.faces canvas{width:100%;background:#e9b48c;border:2px solid var(--line)}
+.pal{display:flex;height:72px;margin:16px 0;border:3px solid var(--line)}.pal i{flex:1}
+ol{padding-left:1.3em;margin:0}li{margin-bottom:8px;max-width:66ch}
+</style></head><body>
+<header><h1>Kamar santri, Garut 1997</h1><div class="times" role="group" aria-label="Waktu"><button data-t="pagi">Pagi</button><button data-t="sore">Sore</button><button data-t="malam">Malam</button></div></header>
+<main>
+<div id="stage"><canvas id="view" tabindex="0" role="img" aria-label="Kamar pondok yang bisa dijelajahi"></canvas><div id="stick"><i></i></div><button id="act" disabled>Aksi</button><button id="talk"><canvas width="64" height="64"></canvas><span><b></b><span></span><br><small>Ketuk untuk lanjut</small></span></button></div>
+<section><p>Seret jari di layar untuk berjalan, lalu tekan Aksi di dekat orang atau benda. Di komputer, pakai tombol panah dan spasi. Dialog di sini hanya contoh.</p></section>
+<div class="band"><section style="max-width:1240px;margin:auto;padding:28px 16px"><h2>Dua tokoh pertama</h2><div class="cast" id="cast"></div></section></div>
+<section style="padding-block:28px"><h2>Yang perlu dinilai</h2><ol><li>Apakah kamarnya terasa seperti pondok yang Anda ingat? Sebutkan benda yang salah atau belum ada.</li><li>Apakah bentuk tokohnya cocok, atau sebaiknya tidak sependek dan sebulat ini?</li><li>Apakah pakaian sehari-harinya sudah tepat: koko, sarung, dan peci?</li></ol><div class="pal" id="pal" role="img" aria-label="Palet warna kamar"></div><p>Semua gambar memakai petak 16 piksel dan palet yang sama.</p></section>
+</main>
+<script>{
+const $=s=>document.querySelector(s),img={},names=['kamar','sawah','pemain','ketua','potret-pemain','potret-ketua'];
+const EX=['senyum','sedih','kaget','tegas'],T=['pagi','sore','malam'];
+const room=document.createElement('canvas');room.width=288;room.height=208;const c=room.getContext('2d',{willReadFrequently:true});;
+const view=$('#view'),v=view.getContext('2d'),act=$('#act'),talk=$('#talk'),stick=$('#stick');
+let time='pagi',lines=[],near=null,last=0,joy=null,keys={},clock=0;
+const me={n:'pemain',x:92,y:150,d:'down',f:0,m:0},ke={n:'ketua',x:206,y:128,d:'side',flip:1,f:0,m:0,wait:2,to:null};
+const solid=[[8,0,280,69],[12,79,48,133],[12,139,48,193],[240,79,276,133],[240,139,276,193],[232,48,278,73],[129,120,161,139],[54,164,77,182],[210,182,237,199]];
+const spots=[[206,128],[206,96],[120,92],[84,110],[200,170],[150,176]];
+const things=[
+ {x:56,y:74,r:44,say:()=>[['pemain','senyum','Santri','Empat lemari kayu, satu untuk tiap santri. Punyaku yang paling kiri.'],['pemain','tegas','Santri','Gemboknya jangan sampai lupa dikunci.']]},
+ {x:144,y:62,r:30,say:()=>time=='malam'?[['pemain','kaget','Santri','Gelap sekali di luar. Tadi ada suara dari arah sawah, atau cuma perasaanku?']]:[['pemain','senyum','Santri','Dari sini kelihatan sawah sampai ke kaki gunung. Rumah warga jauh sekali.']]},
+ {x:145,y:128,r:28,say:()=>[['pemain','senyum','Santri','Piringnya kurang, jadi tutup panci pun dipakai. Berlima malah lebih ramai.']]},
+ {x:30,y:106,r:32,bed:1},{x:30,y:166,r:32,bed:1},{x:258,y:106,r:32,bed:1},{x:258,y:166,r:32,bed:1},
+ {x:66,y:173,r:24,say:()=>[['pemain','sedih','Santri','Koper dari rumah. Baunya masih seperti lemari Ibu.']]},
+ {x:255,y:64,r:26,say:()=>[['pemain','senyum','Santri','Buku pelajaran dan lampu belajar. Besok pagi ada ulangan.']]},
+ {x:144,y:200,r:18,say:()=>[['pemain','senyum','Santri','Pintu ke halaman. Untuk uji gambar ini, kita di dalam kamar dulu.']]}];
+const bed=()=>time=='malam'?[['pemain','sedih','Santri','Ada yang menangis pelan di balik selimut. Sepertinya dia juga rindu rumah.'],['pemain','senyum','Santri','Kutemani sebentar sampai dia tidur.']]:[['pemain','senyum','Santri','Ranjang tingkat. Yang di bawah selalu jadi tempat berkumpul.']];
+const chat=()=>({pagi:[['ketua','tegas','Ketua ruangan','Hari ini Jumat. Ayo, kamar dibereskan bareng-bareng!'],['pemain','kaget','Santri','Sekarang, Kang?'],['ketua','senyum','Ketua ruangan','Sekarang. Selesai ini baru boleh nonton TV.']],sore:[['ketua','tegas','Ketua ruangan','Jam lima semua harus sudah di pondok. Temanmu sudah pulang dari kota?'],['pemain','kaget','Santri','Belum, Kang. Mungkin masih di jalan.']],malam:[['ketua','senyum','Ketua ruangan','Belum tidur? Minggu pertama memang berat.'],['pemain','sedih','Santri','Kepikiran rumah, Kang.'],['ketua','senyum','Ketua ruangan','Wajar. Saya dulu juga begitu. Sini, duduk dulu.']]})[time];
+const hit=(x,y)=>x<14||x>274||y>(x>132&&x<156?204:197)||solid.some(r=>x+5>r[0]&&x-5<r[2]&&y>r[1]&&y-4<r[3]);
+const apart=(a,b,x,y)=>Math.abs(x-b.x)>13||Math.abs(y-b.y)>8||Math.hypot(x-b.x,y-b.y)>Math.hypot(a.x-b.x,a.y-b.y);
+function move(a,o,dx,dy,dt,sp){const l=Math.hypot(dx,dy);if(l<.15){a.m=0;a.f=0;return false}
+ dx/=Math.max(1,l);dy/=Math.max(1,l);const ox=a.x,oy=a.y,nx=a.x+dx*sp*dt,ny=a.y+dy*sp*dt;
+ if(!hit(nx,a.y)&&apart(a,o,nx,a.y))a.x=nx;if(!hit(a.x,ny)&&apart(a,o,a.x,ny))a.y=ny;
+ if(Math.abs(dx)>Math.abs(dy)){a.d='side';a.flip=dx<0}else a.d=dy<0?'up':'down';
+ a.m+=dt*7;a.f=1+Math.floor(a.m)%4;if(a.f>3)a.f=0;return Math.hypot(a.x-ox,a.y-oy)>.02}
+function face(a,b){const dx=b.x-a.x,dy=b.y-a.y;if(Math.abs(dx)>Math.abs(dy)){a.d='side';a.flip=dx<0}else a.d=dy<0?'up':'down';a.f=0}
+function spr(g,a,x,y){const r={down:0,side:1,up:2}[a.d];g.save();g.translate(Math.round(x),Math.round(y));if(a.d=='side'&&a.flip)g.scale(-1,1);g.drawImage(img[a.n],a.f*24,r*36,24,36,-12,-34,24,36);g.restore()}
+const disc=(x,y,r,col)=>{c.fillStyle=col;for(let q=-r;q<=r;q+=2){const w=Math.round(Math.sqrt(r*r-q*q)/2)*2;c.fillRect(x-w,y+q,w*2,2)}};
+function draw(){
+ c.globalCompositeOperation='source-over';c.drawImage(img.sawah,T.indexOf(time)*68,0,68,34,111,10,68,34);
+ c.drawImage(img.kamar,0,0);
+ for(const a of[me,ke].sort((a,b)=>a.y-b.y)){c.fillStyle='#2b1e2a55';c.fillRect(Math.round(a.x)-7,Math.round(a.y)-1,14,3);spr(c,a,a.x,a.y)}
+ if(time=='pagi'){c.globalCompositeOperation='soft-light';c.fillStyle='#fff3c0aa';for(const x of[113,146]){c.beginPath();c.moveTo(x,56);c.lineTo(x+29,56);c.lineTo(x+3,150);c.lineTo(x-34,150);c.fill()}}
+ else{const pane=c.getImageData(111,10,68,34);c.globalCompositeOperation='multiply';c.fillStyle=time=='sore'?'#ffc08c':'#56609c';c.fillRect(0,0,288,208);
+  if(time=='sore'){c.globalCompositeOperation='soft-light';c.fillStyle='#ffb347bb';for(const x of[113,146]){c.beginPath();c.moveTo(x,56);c.lineTo(x+29,56);c.lineTo(x+75,140);c.lineTo(x+38,140);c.fill()}}
+  else{c.globalCompositeOperation='lighter';const k=Math.sin(clock*3)>.8?2:0;disc(264,54,84+k,'#1a1006');disc(264,54,68+k,'#1a1006');disc(264,54,52+k,'#1e1408');disc(264,54,36+k,'#22170a');disc(264,54,20+k,'#2a1d0c')}
+  c.globalCompositeOperation='source-over';c.putImageData(pane,111,10)}
+ c.globalCompositeOperation='source-over';
+ if(near&&!lines.length){const b=Math.floor(clock*3)%2;const x=Math.round(near.x),y=near==ke?Math.round(ke.y)-45-b:Math.max(8,near.y-24-b);c.fillStyle='#2b1e2a';c.fillRect(x-4,y-1,9,6);c.fillRect(x-2,y+5,5,2);c.fillStyle='#e8c65a';c.fillRect(x-3,y,7,4);c.fillRect(x-1,y+4,3,2)}
+ const dpr=devicePixelRatio||1,W=Math.round(view.clientWidth*dpr),H=Math.round(view.clientHeight*dpr);if(view.width!=W||view.height!=H){view.width=W;view.height=H}
+ const S=Math.max(Math.round(2*dpr),Math.round(Math.min(W/288,H/208))),cam=(p,view,size)=>view>=size?-(view-size)/2:Math.max(0,Math.min(size-view,p-view/2));
+ v.imageSmoothingEnabled=false;v.fillStyle={pagi:'#3f7359',sore:'#3f5731',malam:'#152d37'}[time];v.fillRect(0,0,W,H);v.drawImage(room,Math.round(-cam(me.x,W/S,288)*S),Math.round(-cam(me.y-14,H/S,208)*S),288*S,208*S)}
+function show(){const l=lines[0];talk.style.display=l?'flex':'none';act.style.visibility=l?'hidden':'';if(!l)return view.focus({preventScroll:true});
+ const g=talk.querySelector('canvas').getContext('2d');g.clearRect(0,0,64,64);g.drawImage(img['potret-'+l[0]],EX.indexOf(l[1])*64,0,64,64,0,0,64,64);talk.querySelector('b').textContent=l[2];talk.querySelector('span span').textContent=l[3]}
+const next=()=>{lines.shift();show()};
+const go=()=>{if(lines.length)return next();if(!near)return;if(near==ke){face(ke,me);face(me,ke);lines=chat()}else lines=near.bed?bed():near.say();joy=null;stick.style.display='none';show()};
+function set(t){time=t;document.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t==t));if(lines.length){lines=[];show()}}
+function step(ms){const dt=Math.min(.05,(ms-last)/1000);last=ms;clock+=dt;
+ if(!lines.length){let dx=(keys.ArrowRight||keys.d?1:0)-(keys.ArrowLeft||keys.a?1:0),dy=(keys.ArrowDown||keys.s?1:0)-(keys.ArrowUp||keys.w?1:0);if(joy){dx=joy.dx;dy=joy.dy}move(me,ke,dx,dy,dt,62);
+  if(ke.to){const dx=ke.to[0]-ke.x,dy=ke.to[1]-ke.y;if(Math.hypot(dx,dy)<2||!move(ke,me,Math.abs(dx)>1.5?Math.sign(dx):0,Math.abs(dx)>1.5?0:Math.sign(dy),dt,34)){ke.to=null;ke.wait=2+Math.random()*3;ke.f=0}}
+  else if((ke.wait-=dt)<0&&near!=ke)ke.to=spots[Math.floor(Math.random()*spots.length)];
+  near=Math.hypot(me.x-ke.x,me.y-ke.y)<28?ke:null;if(!near){let b=1;for(const t of things){const d=Math.hypot(me.x-t.x,(me.y-t.y))/t.r;if(d<b){b=d;near=t}}}
+  act.disabled=!near;act.textContent=near==ke?'Bicara':near?'Lihat':'Aksi'}
+ draw();requestAnimationFrame(step)}
+addEventListener('keydown',e=>{const k=e.key.length==1?e.key.toLowerCase():e.key;if(e.target.closest?.('.times')&&(k==' '||k=='Enter'))return;const seen=view.getBoundingClientRect().bottom>120;if(!seen)return;
+ if(/^Arrow|^[wasd]$/.test(k)&&!e.ctrlKey&&!e.metaKey){keys[k]=1;e.preventDefault()}else if((k==' '||k=='Enter')&&!e.repeat){e.preventDefault();go()}});
+addEventListener('keyup',e=>{delete keys[e.key.length==1?e.key.toLowerCase():e.key]});addEventListener('blur',()=>{keys={};joy=null;stick.style.display='none'});
+view.onpointerdown=e=>{if(lines.length)return next();view.setPointerCapture(e.pointerId);const r=view.getBoundingClientRect();joy={x:e.clientX,y:e.clientY,dx:0,dy:0};stick.style.cssText=`display:block;left:${e.clientX-r.left}px;top:${e.clientY-r.top}px`;stick.firstChild.style.transform=''};
+view.onpointermove=e=>{if(!joy)return;let x=(e.clientX-joy.x)/40,y=(e.clientY-joy.y)/40;const l=Math.max(1,Math.hypot(x,y));joy.dx=x/l;joy.dy=y/l;stick.firstChild.style.transform=`translate(${joy.dx*30}px,${joy.dy*30}px)`};
+view.onpointerup=view.onpointercancel=()=>{joy=null;stick.style.display='none'};
+act.onclick=go;talk.onclick=next;document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>set(b.dataset.t));
+function cast(){$('#cast').innerHTML=[['pemain','Santri baru','Tokoh pemain. Rambut tanpa peci, koko putih, sarung hijau.'],['ketua','Ketua ruangan','Lebih tinggi, berpeci, baju biru, sarung marun.']].map(([n,a,b])=>`<div><h3>${a}</h3><p>${b}</p><div class="walk">${[0,1,2,3].map(i=>`<canvas width="24" height="36" data-w="${n},${i}"></canvas>`).join('')}</div><div class="faces">${EX.map((e,i)=>`<div><canvas width="64" height="64" data-p="${n},${i}"></canvas>${e[0].toUpperCase()+e.slice(1)}</div>`).join('')}</div></div>`).join('');
+ document.querySelectorAll('[data-p]').forEach(q=>{const[n,i]=q.dataset.p.split(',');q.getContext('2d').drawImage(img['potret-'+n],i*64,0,64,64,0,0,64,64)});
+ const still=matchMedia('(prefers-reduced-motion:reduce)').matches;let f=0;const tick=()=>{document.querySelectorAll('[data-w]').forEach(q=>{const[n,i]=q.dataset.w.split(','),g=q.getContext('2d');g.clearRect(0,0,24,36);spr(g,{n,d:['down','side','up','side'][i],flip:i==3,f},12,34)});f=(f+1)%4};tick();if(!still)setInterval(tick,170)}
+$('#pal').innerHTML=['#2b1e2a','#6e432d','#a8683d','#c9825c','#e3c581','#f7f1e0','#b9dcc0','#5f9f7c','#3f7359','#2f7a55','#3f86b8','#8c2f3d','#e8c65a'].map(x=>`<i style="background:${x}"></i>`).join('');
+const start=d=>{if(d?.x){me.x=d.x;me.y=d.y}set(d?.t||'pagi');Promise.all(names.map(n=>new Promise((ok,no)=>{const i=new Image;i.onload=ok;i.onerror=no;i.src='../assets/gambar/'+n+'.png';img[n]=i}))).then(()=>{cast();requestAnimationFrame(t=>{last=t;step(t)})})};
+window.claude?.hot?.snapshot(()=>({x:me.x,y:me.y,t:time}));window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+window.uji={me,ke,go,set};
+}</script></body></html>

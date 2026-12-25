@@ -1,0 +1,58 @@
+# Alur Permainan — Santri Simulator
+
+> Dokumen *living*: selalu mencerminkan kondisi sekarang. Edit di tempat, jangan
+> bikin versi baru. Riwayatnya ada di `git log -p docs/domain/business-flow.md`.
+
+**Terakhir diverifikasi:** 2026-12-25, tahap rencana (belum ada kode game)
+
+## Ringkasan
+
+Pemain menjalani hari-hari santri dari lulus SD sampai kuliah. Versi pertama hanya caturwulan pertama Tsanawiyyah: 14 hari main, masing-masing sekitar 6 menit.
+
+## Alur satu hari
+
+| Waktu | Kegiatan |
+|---|---|
+| Subuh | Shalat berjamaah, lalu mengaji |
+| 06.00–06.30 | Sarapan |
+| 07.00–12.00 | Sekolah, istirahat 09.00–10.00, ditutup Zuhur berjamaah |
+| 13.00–16.00 | Makan siang, bebas |
+| 16.00 | Asar berjamaah, bebas |
+| 17.00 | Makan sore |
+| Magrib–Isya | Shalat berjamaah, belajar atau membaca Al-Qur'an |
+| Setelah Isya | Bebas, umumnya tidur sekitar 21.00 |
+
+**Irama mingguan:** boleh pulang Kamis sore; Jumat pagi bersih-bersih kamar; Jumat siang bebas sampai 17.00; Sabtu pagi Baiat di lapangan.
+
+## Ukuran pemain
+
+Tenaga, hati, ilmu, kepercayaan, dan uang saku.
+
+## Kejadian versi pertama
+
+1. Diantar orang tua ke pondok
+2. Malam pertama dan suara dari sawah
+3. Dua minggu pertama: rindu rumah
+4. Kesiangan Subuh berjamaah
+5. Baiat pertama
+6. Makan sepiring bertiga
+7. Jumat bersih-bersih dan menonton TV
+8. Ke kota dan hampir terlambat kembali
+9. Kucing-kucingan saat sidak
+10. Kiriman uang berkurang saat krisis moneter
+11. Lemari santri yang dianggap pelit dibobol
+12. Tutup panci menjadi piring untuk berlima
+13. Bercerita kepada ustadz pembimbing asrama
+14. Ujian dan pulang liburan
+
+**Aturan yang tidak terbaca dari kode:**
+- Gagal tidak pernah menamatkan permainan, tetapi membuka cerita yang berbeda.
+- Sifat awal santri menentukan seberapa cepat hati turun selama dua minggu pertama. Menangis tidak dianggap kelemahan.
+- Kejadian lemari memperlihatkan akibat, bukan cara membobolnya.
+
+## Alur yang sengaja TIDAK didukung
+
+- Angka pahala atau tingkat iman — ibadah bukan skor.
+- Rokok — lihat ADR-0003.
+- Hantu yang mengagetkan — rating naik ke 18+.
+- Iklan dan pembelian di dalam game — game ini gratis tanpa mencari keuntungan.
